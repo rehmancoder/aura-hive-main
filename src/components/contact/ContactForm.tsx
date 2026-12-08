@@ -53,7 +53,7 @@ export function ContactForm({ division }: { division: DivisionId }) {
             <span key={i} className="eq-bar w-[5px] rounded-full bg-honey" style={{ height: `${h * 100}%`, animationDelay: `${i * 0.15}s` }} />
           ))}
         </span>
-        <p className="display mt-8 text-[clamp(2.75rem,6vw,4.5rem)] text-honey">Enquiry sent</p>
+        <p className="display mt-8 text-[clamp(1.68rem,3.24vw,2.43rem)] text-honey">Enquiry sent</p>
         <p className="mt-4 text-lg leading-relaxed text-wax/85">{state.message}</p>
         <p className="mt-2 text-base leading-relaxed text-wax/65">
           {d.form.successNote}
@@ -82,7 +82,7 @@ export function ContactForm({ division }: { division: DivisionId }) {
       aria-describedby="form-status"
       className="relative rounded-[28px] border border-wax/12 bg-comb/60 p-6 backdrop-blur-md sm:p-8 md:p-10"
     >
-      <h2 id="form-title" className="display text-[clamp(2.25rem,4vw,3.25rem)] text-wax">
+      <h2 id="form-title" className="display text-[clamp(1.38rem,2.16vw,1.76rem)] text-wax">
         {d.form.title}
       </h2>
       <p className="mt-2 text-[15px] text-wax/65">Fields marked optional can be left empty.</p>

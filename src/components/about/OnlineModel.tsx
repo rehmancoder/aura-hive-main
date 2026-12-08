@@ -33,7 +33,7 @@ export function OnlineModel({ division }: { division: DivisionId }) {
             </span>
             {about.online.badge}
           </p>
-          <h2 id="online-title" className="display mt-6 text-[clamp(2.75rem,7vw,6.5rem)] text-wax">
+          <h2 id="online-title" className="display mt-6 text-[clamp(1.68rem,3.78vw,3.51rem)] text-wax">
             {about.online.title}
           </h2>
           <p className="mt-6 max-w-md text-base leading-relaxed text-wax/70 sm:text-lg">{about.online.intro}</p>

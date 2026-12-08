@@ -47,7 +47,7 @@ export function NameStory({ division }: { division: DivisionId }) {
                 i % 2 ? "md:[&>*:first-child]:order-2" : ""
               }`}
             >
-              <h3 data-fill className="name-fill display text-[clamp(6.5rem,26vw,22rem)] leading-[0.78]">
+              <h3 data-fill className="name-fill display text-[clamp(3.32rem,11.7vw,9.9rem)] leading-[0.78]">
                 {p.word}
               </h3>
               <div data-copy className="md:pb-[1.5rem]">

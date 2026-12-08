@@ -22,7 +22,7 @@ export function ServicesHero({ division }: { division: DivisionId }) {
         <Breadcrumb division={division} trail={[{ label: "Services" }]} />
 
         <div className="max-w-[44rem]">
-          <h1 id="services-hero-title" className="display text-[clamp(3.25rem,10vw,8.5rem)] text-wax">
+          <h1 id="services-hero-title" className="display text-[clamp(1.99rem,5.4vw,4.59rem)] text-wax">
             {servicesPage.hero.headline.map((w, i) => (
               <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-top">
                 <span

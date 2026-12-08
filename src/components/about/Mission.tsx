@@ -30,7 +30,7 @@ export function Mission({ division }: { division: DivisionId }) {
         <h2 id="mission-title" className="text-xl font-semibold text-honey sm:text-2xl">
           {about.mission.label}
         </h2>
-        <p className="display mt-6 text-[clamp(2.6rem,7.5vw,7.25rem)] text-wax">
+        <p className="display mt-6 text-[clamp(1.59rem,4.05vw,3.92rem)] text-wax">
           {about.mission.lines.map((line) => (
             <span key={line} data-line className="block overflow-hidden pb-[0.06em]">
               <span className="inline-block origin-left">{line}</span>

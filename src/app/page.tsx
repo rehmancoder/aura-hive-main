@@ -1,6 +1,5 @@
 import { BackgroundCanvas } from "@/components/three/BackgroundCanvas";
 import { Doors } from "@/components/gateway/Doors";
-import { Footer } from "@/components/Footer";
 import { ld, pageMetadata } from "@/components/pages/shared";
 import { divisions } from "@/lib/divisions";
 import { site } from "@/lib/site";
@@ -46,7 +45,7 @@ const jsonLd = {
   ],
 };
 
-/** Home page: visitors choose Marketing Solutions or Consultancy Solutions. */
+/** Home page: visitors choose Marketing Solutions or Consultancy Solutions. Just the two doors, no footer. */
 export default function Home() {
   return (
     <>
@@ -55,7 +54,6 @@ export default function Home() {
       <main id="main" className="relative z-10">
         <Doors />
       </main>
-      <Footer />
     </>
   );
 }

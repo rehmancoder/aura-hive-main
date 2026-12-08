@@ -37,7 +37,7 @@ export function Team({ team }: { team: Team }) {
     <section ref={root} aria-labelledby="team-title" className="relative py-24 md:py-36">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <h2 id="team-title" className="display text-[clamp(2.75rem,7vw,6.5rem)] text-wax">
+          <h2 id="team-title" className="display text-[clamp(1.68rem,3.78vw,3.51rem)] text-wax">
             {team.title}
           </h2>
           <p className="max-w-sm text-base leading-relaxed text-wax/70 sm:text-lg">{team.intro}</p>
@@ -55,7 +55,7 @@ export function Team({ team }: { team: Team }) {
                 {i < 2 ? (
                   <span
                     aria-hidden
-                    className="display flex h-20 w-20 items-center justify-center rounded-full border border-honey/40 bg-honey/[0.08] text-[2.6rem] text-honey"
+                    className="display flex h-20 w-20 items-center justify-center rounded-full border border-honey/40 bg-honey/[0.08] text-[1.9rem] text-honey"
                   >
                     {initials(p.name)}
                   </span>
@@ -67,7 +67,7 @@ export function Team({ team }: { team: Team }) {
                   </span>
                 )}
                 <div>
-                  <h3 className="display text-[clamp(2.25rem,3.6vw,3.25rem)] text-wax">{p.name}</h3>
+                  <h3 className="display text-[clamp(1.38rem,1.94vw,1.76rem)] text-wax">{p.name}</h3>
                   <p className="mt-2 text-base font-medium text-honey">{p.role}</p>
                   <p className="mt-4 text-base leading-relaxed text-wax/75">{p.body}</p>
                 </div>

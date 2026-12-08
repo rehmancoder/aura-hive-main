@@ -32,14 +32,14 @@ export function Included({ service }: { service: Service }) {
         data-bgword
         aria-hidden
         data-allow-overflow
-        className="display text-outline pointer-events-none absolute right-0 top-10 select-none whitespace-nowrap text-[clamp(8rem,24vw,22rem)] leading-none opacity-50"
+        className="display text-outline pointer-events-none absolute right-0 top-10 select-none whitespace-nowrap text-[clamp(4.08rem,10.8vw,9.9rem)] leading-none opacity-50"
       >
         {service.word}
       </span>
 
       <div className="relative mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <div>
-          <h2 id="included-title" className="display text-[clamp(2.75rem,6.5vw,6rem)] text-wax">
+          <h2 id="included-title" className="display text-[clamp(1.68rem,3.51vw,3.24rem)] text-wax">
             What&apos;s included
           </h2>
           <p className="mt-5 max-w-sm text-base leading-relaxed text-wax/75 sm:text-lg">{service.body}</p>

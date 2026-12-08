@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LogoMark } from "./Logo";
+import { SocialIcons } from "./shared/SocialIcons";
 import { site } from "@/lib/site";
 import { divisions, getDivision, type DivisionId } from "@/lib/divisions";
 
@@ -99,17 +100,11 @@ export function Footer({ division }: { division?: DivisionId }) {
           <h2 className="text-[15px] font-semibold text-wax">Connect</h2>
           <ul className="mt-4 space-y-2.5 text-[15px]">
             <li className="select-all break-all">{site.email}</li>
-            <li>
-              <a href={site.socials.instagram} rel="noopener" target="_blank" className="transition-colors hover:text-honey">
-                Instagram
-              </a>
-            </li>
-            <li>
-              <a href={site.socials.linkedin} rel="noopener" target="_blank" className="transition-colors hover:text-honey">
-                LinkedIn
-              </a>
-            </li>
           </ul>
+          <SocialIcons
+            className="mt-5 gap-2.5"
+            linkClassName="flex h-10 w-10 items-center justify-center rounded-full border border-wax/15 text-wax/80 transition-colors hover:border-honey hover:text-honey"
+          />
           {d ? <p className="mt-6 max-w-[16rem] text-sm leading-relaxed text-wax/55">{d.footer.note}</p> : null}
         </div>
       </div>
@@ -118,7 +113,7 @@ export function Footer({ division }: { division?: DivisionId }) {
       <p
         aria-hidden
         data-allow-overflow
-        className="display mt-16 select-none whitespace-nowrap text-center text-[23vw] leading-[0.72] text-comb"
+        className="display mt-16 select-none whitespace-nowrap text-center text-[16vw] leading-[0.75] text-comb"
       >
         Aura Hive
       </p>

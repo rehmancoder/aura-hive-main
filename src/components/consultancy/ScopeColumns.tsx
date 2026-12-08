@@ -49,7 +49,7 @@ export function ScopeColumns() {
     <section ref={root} id="scope" aria-labelledby="scope-title" className="relative scroll-mt-16 py-24 md:py-36">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <h2 id="scope-title" className="display max-w-3xl text-[clamp(2.75rem,7vw,6.5rem)] text-wax">
+          <h2 id="scope-title" className="display max-w-3xl text-[clamp(1.68rem,3.78vw,3.51rem)] text-wax">
             {scope.title}
           </h2>
           <p className="max-w-sm text-base leading-relaxed text-wax/70 sm:text-lg">{scope.intro}</p>
@@ -66,7 +66,7 @@ export function ScopeColumns() {
             >
               <div>
                 <span aria-hidden className="block h-10 w-2.5 rounded-full bg-honey lg:h-14" style={{ opacity: i === 1 ? 1 : 0.55 }} />
-                <h3 className="display mt-8 text-[clamp(2.25rem,4vw,3.5rem)] text-wax">{c.title}</h3>
+                <h3 className="display mt-8 text-[clamp(1.38rem,2.16vw,1.89rem)] text-wax">{c.title}</h3>
                 <p className="mt-3 text-base leading-relaxed text-wax/75">{c.body}</p>
               </div>
               <ul className="space-y-2.5 border-t border-wax/10 pt-6">

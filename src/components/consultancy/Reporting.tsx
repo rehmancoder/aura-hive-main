@@ -50,7 +50,7 @@ export function Reporting() {
     <section ref={root} id="reporting" aria-labelledby="reporting-title" className="relative scroll-mt-16 py-24 md:py-36">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16">
         <div>
-          <h2 id="reporting-title" className="display text-[clamp(2.75rem,7vw,6.5rem)] text-wax">
+          <h2 id="reporting-title" className="display text-[clamp(1.68rem,3.78vw,3.51rem)] text-wax">
             {technology.title}
           </h2>
           <p className="mt-6 max-w-md text-base leading-relaxed text-wax/70 sm:text-lg">{technology.intro}</p>

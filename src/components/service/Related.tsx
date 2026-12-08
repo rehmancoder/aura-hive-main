@@ -28,7 +28,7 @@ export function Related({ division, service }: { division: DivisionId; service: 
     <section ref={root} data-stage="3" aria-labelledby="related-title" className="relative py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <h2 id="related-title" className="display text-[clamp(2.75rem,6.5vw,6rem)] text-wax">
+          <h2 id="related-title" className="display text-[clamp(1.68rem,3.51vw,3.24rem)] text-wax">
             Works well with
           </h2>
           <Link
@@ -48,13 +48,13 @@ export function Related({ division, service }: { division: DivisionId; service: 
               >
                 <span
                   aria-hidden
-                  className="display text-outline pointer-events-none absolute -bottom-[0.15em] -right-[0.04em] select-none whitespace-nowrap text-[clamp(6rem,12vw,11rem)] leading-none opacity-30 transition-opacity duration-500 group-hover:opacity-80"
+                  className="display text-outline pointer-events-none absolute -bottom-[0.15em] -right-[0.04em] select-none whitespace-nowrap text-[clamp(3.06rem,5.4vw,4.95rem)] leading-none opacity-30 transition-opacity duration-500 group-hover:opacity-80"
                 >
                   {s.word}
                 </span>
                 <span className="relative text-sm font-medium text-honey">{group.title}</span>
                 <span className="relative">
-                  <span className="display block text-[clamp(2.4rem,4.4vw,4rem)] text-wax transition-colors group-hover:text-honey">
+                  <span className="display block text-[clamp(1.47rem,2.38vw,2.16rem)] text-wax transition-colors group-hover:text-honey">
                     {s.title}
                   </span>
                   <span className="mt-3 block max-w-md text-base leading-relaxed text-wax/75">{s.body}</span>

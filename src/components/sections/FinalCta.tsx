@@ -42,7 +42,7 @@ export function FinalCta({ division, lines, body, stage = 5, href }: Props) {
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-ink via-ink/70 to-transparent md:hidden" />
       <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 hidden w-[60%] bg-gradient-to-r from-ink/90 via-ink/50 to-transparent md:block" />
       <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8">
-        <h2 id="cta-title" className="display text-[clamp(3.4rem,12vw,11.5rem)] leading-[0.82] text-wax">
+        <h2 id="cta-title" className="display text-[clamp(1.73rem,5.4vw,5.18rem)] leading-[0.82] text-wax">
           <span data-cta-line className="block overflow-hidden pb-[0.06em]">
             <span className="inline-block">{(lines ?? d.finalCta.lines)[0]}</span>
           </span>

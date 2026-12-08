@@ -126,7 +126,7 @@ export function ServicesScroller({
         className="flex flex-col gap-4 px-5 py-24 sm:px-8 md:h-[100svh] md:w-max md:flex-row md:items-center md:gap-8 md:py-0"
       >
         <div className="flex shrink-0 flex-col justify-center pb-6 md:w-[44vw] md:max-w-[40rem] md:pb-0">
-          <h2 id="services-title" className="display text-[clamp(2.75rem,7.5vw,7rem)] text-wax">
+          <h2 id="services-title" className="display text-[clamp(1.68rem,4.05vw,3.78rem)] text-wax">
             {title}
           </h2>
           <p className="mt-6 max-w-md text-base leading-relaxed text-wax/70 sm:text-lg">{body}</p>
@@ -148,12 +148,12 @@ export function ServicesScroller({
               data-bgword
               aria-hidden
               data-allow-overflow
-              className="display text-outline pointer-events-none absolute -top-[0.1em] left-0 select-none whitespace-nowrap text-[clamp(7rem,20vw,18rem)] opacity-90"
+              className="display text-outline pointer-events-none absolute -top-[0.1em] left-0 select-none whitespace-nowrap text-[clamp(3.57rem,9vw,8.1rem)] opacity-90"
             >
               {s.word}
             </span>
             <div data-panel-body className="relative">
-              <h3 className="display text-[clamp(2.25rem,4.4vw,4rem)] text-wax">{s.title}</h3>
+              <h3 className="display text-[clamp(1.38rem,2.38vw,2.16rem)] text-wax">{s.title}</h3>
               <p className="mt-4 max-w-lg text-base leading-relaxed text-wax/75 lg:text-lg">{s.body}</p>
               {s.links ? (
                 <ul className="mt-6 grid gap-1 border-t border-wax/10 pt-4">

@@ -63,7 +63,7 @@ export function Process({
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16">
         {/* Below the heading, the left half stays open on desktop: the particle swarm builds growth columns there. */}
         <div>
-          <h2 id="process-title" className="display text-[clamp(2.75rem,7vw,6.5rem)] text-wax">
+          <h2 id="process-title" className="display text-[clamp(1.68rem,3.78vw,3.51rem)] text-wax">
             {title}
           </h2>
           <p className="mt-6 max-w-md text-base leading-relaxed text-wax/70 sm:text-lg">{intro}</p>
@@ -80,7 +80,7 @@ export function Process({
                 className="step-dot absolute -left-9 top-3 flex h-4 w-4 items-center justify-center rounded-full border-2 border-wax/25 bg-ink transition-colors duration-500 md:-left-14 md:h-6 md:w-6"
               />
               <p className="text-sm font-medium text-honey">Step {i + 1}</p>
-              <h3 className="step-title display mt-2 text-[clamp(2.6rem,6vw,5.5rem)] text-wax/30 transition-colors duration-500">
+              <h3 className="step-title display mt-2 text-[clamp(1.59rem,3.24vw,2.97rem)] text-wax/30 transition-colors duration-500">
                 {step.title}
               </h3>
               <p className="mt-3 max-w-md text-base leading-relaxed text-wax/75 sm:text-lg">{step.body}</p>
@@ -95,7 +95,7 @@ export function Process({
           {included.map((item) => (
             <div key={item.label} className="flex flex-col-reverse gap-2 bg-ink/80 p-5 backdrop-blur-md sm:p-6 md:gap-3 md:p-9">
               <dt className="text-sm leading-snug text-wax/70 md:text-base">{item.label}</dt>
-              <dd className="display text-[clamp(2.75rem,7vw,6.5rem)] tabular-nums text-honey">
+              <dd className="display text-[clamp(1.68rem,3.78vw,3.51rem)] tabular-nums text-honey">
                 <span data-count={item.value}>{item.value}</span>
                 {item.suffix}
               </dd>

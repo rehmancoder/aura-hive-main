@@ -34,7 +34,7 @@ export function Combos({ division, stage = 4 }: { division: DivisionId; stage?: 
     <section ref={root} data-stage={stage ?? undefined} aria-labelledby="combos-title" className="relative py-24 md:py-36">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <h2 id="combos-title" className="display text-[clamp(2.75rem,7vw,6.5rem)] text-wax">
+          <h2 id="combos-title" className="display text-[clamp(1.68rem,3.78vw,3.51rem)] text-wax">
             {servicesPage.combos.title}
           </h2>
           <p className="max-w-sm text-base leading-relaxed text-wax/70 sm:text-lg">{servicesPage.combos.intro}</p>
@@ -65,7 +65,7 @@ export function Combos({ division, stage = 4 }: { division: DivisionId; stage?: 
                   );
                 })}
               </ul>
-              <h3 className="display mt-10 text-[clamp(2.25rem,3.6vw,3.25rem)] text-wax">{c.title}</h3>
+              <h3 className="display mt-10 text-[clamp(1.38rem,1.94vw,1.76rem)] text-wax">{c.title}</h3>
               <p className="mt-3 flex-1 text-base leading-relaxed text-wax/75">{c.body}</p>
               <Link
                 href={d.contactHref({ plan: c.id })}

@@ -39,11 +39,11 @@ Use `getDivision("consultancy").contactHref({ service: "monitoring-and-audit" })
 1. Push this folder to a GitHub repository.
 2. In Vercel, choose **Add New → Project**, import the repository and keep the detected settings (Framework: Next.js, Build command: `next build`). Node.js 22 is picked up from `package.json`.
 3. In **Settings → Environment Variables**, add:
-   - `NEXT_PUBLIC_SITE_URL`: your domain, e.g. `https://aurahive.ae` (without a trailing slash). If you skip it, the `*.vercel.app` production URL is used.
-   - Contact form delivery, at least one of:
+   - `NEXT_PUBLIC_SITE_URL` (optional): the live domain, `https://aura-hive.com` (without a trailing slash). If you skip it, `https://aura-hive.com` is used anyway (set in `src/lib/env.ts`).
+   - Contact form delivery: nothing needed. Enquiries go to Formspree (`https://formspree.io/f/mnpvnlar`, set in `src/app/actions.ts`), which emails them to the inbox set up in your Formspree account. Set `FORMSPREE_ENDPOINT` only to use a different form. Optional extras:
      - **Email (Resend):** `RESEND_API_KEY`, `CONTACT_TO_EMAIL` (your inbox) and `CONTACT_FROM_EMAIL` (a sender on a domain verified in Resend). Sign up free at resend.com and verify your domain.
      - **Webhook:** `CONTACT_WEBHOOK_URL` from Zapier, Make or n8n, to forward enquiries to WhatsApp, HubSpot, Google Sheets and so on.
-   - Until one is set, the live form shows visitors your email address instead, so no enquiry is lost. See `.env.example`.
+   - If every delivery method is turned off, the live form shows visitors your email address instead, so no enquiry is lost. See `.env.example`.
 4. Deploy. Then add your domain under **Settings → Domains**, and redeploy after setting `NEXT_PUBLIC_SITE_URL`.
 5. In Google Search Console, add the domain and submit `https://your-domain/sitemap.xml`.
 
@@ -83,7 +83,7 @@ Rendering pauses for visitors who prefer reduced motion, and all text is server-
 
 ## Contact form
 
-`src/app/actions.ts` checks each enquiry (name, valid email, message), blocks simple spam bots (a hidden field and a minimum time on the page), then sends it by email, webhook or both. Visitors see clear error messages, and a confirmation when it's sent.
+`src/app/actions.ts` checks each enquiry (name, valid email, message), blocks simple spam bots (a hidden field and a minimum time on the page), then sends it to Formspree (plus Resend email or a webhook, if set up). Visitors see clear error messages, and a confirmation when it's sent.
 
 To show a WhatsApp button on the contact pages, set `whatsapp` in `src/lib/site.ts` to your number in international format without + or spaces (e.g. `971501234567`).
 
@@ -122,7 +122,7 @@ src/
     env.ts        site URL and production detection (server only)
     motion.ts     GSAP setup
     scroll.ts     smooth-scroll control
-  fonts/          self-hosted Sofia Sans (SIL Open Font License)
+  fonts/          old Sofia Sans files, no longer used (text is set in Outfit via next/font/google in app/layout.tsx)
 ```
 
 ## SEO

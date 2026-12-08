@@ -42,7 +42,7 @@ export function Kpis() {
     <section ref={root} id="kpis" data-stage="4" aria-labelledby="kpis-title" className="relative scroll-mt-16 py-24 md:py-36">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <h2 id="kpis-title" className="display text-[clamp(2.75rem,6.5vw,6rem)] text-wax">
+          <h2 id="kpis-title" className="display text-[clamp(1.68rem,3.51vw,3.24rem)] text-wax">
             {kpis.title}
           </h2>
           <p className="mt-6 max-w-sm text-base leading-relaxed text-wax/70 sm:text-lg">{kpis.intro}</p>
@@ -89,7 +89,7 @@ export function Kpis() {
         <ol data-flows className="mt-6 grid gap-px overflow-hidden rounded-[24px] border border-wax/10 bg-wax/10 sm:grid-cols-2 md:mt-8 md:rounded-[28px] lg:grid-cols-4">
           {kpis.steps.map((s, i) => (
             <li key={s.title} data-flow className="flex flex-col gap-6 bg-ink/80 p-6 backdrop-blur-md sm:p-7 md:p-8">
-              <span className="display text-[clamp(2.75rem,5vw,4.5rem)] tabular-nums text-honey">{String(i + 1).padStart(2, "0")}</span>
+              <span className="display text-[clamp(1.68rem,2.7vw,2.43rem)] tabular-nums text-honey">{String(i + 1).padStart(2, "0")}</span>
               <div>
                 <h4 className="text-xl font-semibold tracking-tight text-wax sm:text-2xl">{s.title}</h4>
                 <p className="mt-2 text-base leading-relaxed text-wax/70">{s.body}</p>

@@ -36,7 +36,7 @@ export function ServiceHero({ division, service, detail }: { division: DivisionI
               </span>
               {service.title}
             </span>
-            <span className="display mt-4 block text-[clamp(3rem,8.6vw,7.5rem)] text-wax">
+            <span className="display mt-4 block text-[clamp(1.84rem,4.64vw,4.05rem)] text-wax">
               {words.map((w, i) => (
                 <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-top">
                   <span className="word-rise inline-block" style={{ animationDelay: `calc(var(--intro) + ${120 + i * 60}ms)` }}>

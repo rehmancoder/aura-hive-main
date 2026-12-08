@@ -58,7 +58,7 @@ export function Showcase({
         </div>
         <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/10 to-ink/80" />
         <div className="absolute inset-0 flex flex-col justify-center overflow-hidden px-5 sm:px-8">
-          <h2 id="showcase-title" data-allow-overflow className="display text-[clamp(2.6rem,12vw,12rem)] leading-[0.85] text-wax">
+          <h2 id="showcase-title" data-allow-overflow className="display text-[clamp(1.33rem,5.4vw,5.4rem)] leading-[0.85] text-wax">
             <span data-line data-allow-overflow className="block whitespace-nowrap">{lines[0]}</span>
             <span data-line data-allow-overflow className="block whitespace-nowrap text-right text-honey">{lines[1]}</span>
           </h2>

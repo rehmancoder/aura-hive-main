@@ -27,7 +27,7 @@ export function Engagements({ title, intro, id = "engagement" }: { title: string
     <section ref={root} id={id} aria-labelledby={`${id}-title`} className="relative scroll-mt-16 py-24 md:py-36">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <h2 id={`${id}-title`} className="display max-w-3xl text-[clamp(2.75rem,7vw,6.5rem)] text-wax">
+          <h2 id={`${id}-title`} className="display max-w-3xl text-[clamp(1.68rem,3.78vw,3.51rem)] text-wax">
             {title}
           </h2>
           <p className="max-w-sm text-base leading-relaxed text-wax/70 sm:text-lg">{intro}</p>
@@ -44,7 +44,7 @@ export function Engagements({ title, intro, id = "engagement" }: { title: string
               >
                 <span className="text-sm font-medium text-honey">Model {String(i + 1).padStart(2, "0")}</span>
                 <div>
-                  <h3 className="display text-[clamp(2.25rem,3.4vw,3.25rem)] text-wax">{m.title}</h3>
+                  <h3 className="display text-[clamp(1.38rem,1.84vw,1.76rem)] text-wax">{m.title}</h3>
                   <p className="mt-3 text-base leading-relaxed text-wax/75">{m.body}</p>
                   <p className="mt-5 border-t border-wax/10 pt-4 text-[15px] leading-snug text-wax/85">
                     <span className="font-semibold text-honey">Best for: </span>
