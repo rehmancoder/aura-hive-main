@@ -50,7 +50,7 @@ export function Steps({
   return (
     <section ref={root} data-stage={stage} aria-labelledby="steps-title" className="relative py-24 md:py-36">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <h2 id="steps-title" className="display text-[clamp(2.75rem,6.5vw,6rem)] text-wax">
+        <h2 id="steps-title" className="display text-[clamp(1.68rem,3.51vw,3.24rem)] text-wax">
           {title}
         </h2>
 
@@ -69,7 +69,7 @@ export function Steps({
                 <span className="absolute left-0 top-0 flex h-[2.3rem] w-[2.3rem] items-center justify-center rounded-full border-2 border-honey bg-ink text-sm font-semibold text-honey md:relative">
                   {i + 1}
                 </span>
-                <h3 className="display mt-0 text-[clamp(2.25rem,4vw,3.5rem)] text-wax md:mt-8">{s.title}</h3>
+                <h3 className="display mt-0 text-[clamp(1.38rem,2.16vw,1.89rem)] text-wax md:mt-8">{s.title}</h3>
                 <p className="mt-3 max-w-sm text-base leading-relaxed text-wax/75 sm:text-lg">{s.body}</p>
               </li>
             ))}

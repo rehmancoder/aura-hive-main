@@ -64,7 +64,7 @@ export function ServiceGroup({ division, index, stage }: Props) {
             <GroupMark index={index} total={d.groups.length} className="h-5" barClassName="w-[4px]" dim="bg-honey/30" />
             Group {index + 1} of {d.groups.length}
           </div>
-          <h2 id={`${group.id}-title`} className="display mt-5 text-[clamp(2.75rem,6.5vw,6rem)] text-wax">
+          <h2 id={`${group.id}-title`} className="display mt-5 text-[clamp(1.68rem,3.51vw,3.24rem)] text-wax">
             {group.title}
           </h2>
           <p className="mt-5 max-w-sm text-base leading-relaxed text-wax/75 sm:text-lg">{group.intro}</p>
@@ -98,12 +98,12 @@ export function ServiceGroup({ division, index, stage }: Props) {
                 data-bgword
                 aria-hidden
                 data-allow-overflow
-                className="display text-outline pointer-events-none absolute -bottom-[0.16em] -right-[0.04em] select-none whitespace-nowrap text-[clamp(6rem,15vw,13rem)] leading-none opacity-40"
+                className="display text-outline pointer-events-none absolute -bottom-[0.16em] -right-[0.04em] select-none whitespace-nowrap text-[clamp(3.06rem,6.75vw,5.85rem)] leading-none opacity-40"
               >
                 {s.word}
               </span>
               <div className="relative">
-                <h3 className="display text-[clamp(2.4rem,4.6vw,4.25rem)] text-wax">{s.title}</h3>
+                <h3 className="display text-[clamp(1.47rem,2.48vw,2.3rem)] text-wax">{s.title}</h3>
                 <p className="mt-2 text-base font-medium text-honey sm:text-lg">{s.short}</p>
                 <p className="mt-5 max-w-xl text-base leading-relaxed text-wax/75 sm:text-lg">{s.body}</p>
 

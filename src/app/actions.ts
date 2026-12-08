@@ -14,16 +14,25 @@ export type ContactState = {
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
- * Handles the contact form. Enquiries are delivered in one or both of these ways
- * (set them in Vercel → Settings → Environment Variables):
+ * Formspree form that receives every enquiry and emails it to the inbox set up in Formspree.
+ * Override with FORMSPREE_ENDPOINT (or set it to an empty value to turn Formspree off).
+ */
+const FORMSPREE_ENDPOINT = process.env.FORMSPREE_ENDPOINT ?? "https://formspree.io/f/mnpvnlar";
+
+/**
+ * Handles the contact form. Enquiries are delivered in any of these ways:
  *
- * 1. Email through Resend (resend.com):
+ * 1. Formspree (on by default, see FORMSPREE_ENDPOINT above). Nothing to set up on Vercel.
+ *
+ * Optional extras (set them in Vercel → Settings → Environment Variables):
+ *
+ * 2. Email through Resend (resend.com):
  *    RESEND_API_KEY, CONTACT_TO_EMAIL (your inbox) and optionally CONTACT_FROM_EMAIL
- *    (a sender on a domain you verified in Resend, e.g. "Aura Hive <website@aurahive.ae>").
- * 2. A webhook (Zapier, Make, n8n…) that forwards to email, WhatsApp or your CRM:
+ *    (a sender on a domain you verified in Resend, e.g. "Aura Hive <website@aura-hive.com>").
+ * 3. A webhook (Zapier, Make, n8n…) that forwards to email, WhatsApp or your CRM:
  *    CONTACT_WEBHOOK_URL.
  *
- * If neither is set, enquiries are only written to the server log; on the live site
+ * If none is set up, enquiries are only written to the server log; on the live site
  * the visitor is asked to email you instead, so no enquiry is silently lost.
  */
 export async function sendEnquiry(_prev: ContactState, formData: FormData): Promise<ContactState> {
@@ -64,12 +73,36 @@ export async function sendEnquiry(_prev: ContactState, formData: FormData): Prom
   }
 
   const payload = { ...values, division: side, source: `Website contact form (${side})`, receivedAt: new Date().toISOString() };
+  const subject = `New ${divisions[division].short.toLowerCase()} enquiry: ${values.name}${values.service ? ` (${values.service})` : ""}`;
   const resendKey = process.env.RESEND_API_KEY;
   const toEmail = process.env.CONTACT_TO_EMAIL;
   const hook = process.env.CONTACT_WEBHOOK_URL;
 
   try {
     let delivered = false;
+
+    if (FORMSPREE_ENDPOINT) {
+      // Field names become the labels in the Formspree email. "email" is used as the reply-to address.
+      const res = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        headers: { Accept: "application/json", "Content-Type": "application/json" },
+        body: JSON.stringify({
+          _subject: subject,
+          Side: side,
+          name: values.name,
+          email: values.email,
+          "Phone / WhatsApp": values.phone || "Not given",
+          Company: values.company || "Not given",
+          Service: values.service || "Not sure yet",
+          ...(division === "marketing"
+            ? { "Monthly budget": values.budget || "Prefer not to say" }
+            : { Sector: values.sector || "Not given", "Engagement model": values.engagement || "Not sure yet" }),
+          message: values.message,
+        }),
+      });
+      if (!res.ok) throw new Error(`Formspree responded ${res.status}: ${await res.text()}`);
+      delivered = true;
+    }
 
     if (resendKey && toEmail) {
       const text = [
@@ -94,7 +127,7 @@ export async function sendEnquiry(_prev: ContactState, formData: FormData): Prom
           from: process.env.CONTACT_FROM_EMAIL || `${site.name} website <onboarding@resend.dev>`,
           to: toEmail.split(",").map((e) => e.trim()),
           reply_to: values.email,
-          subject: `New ${divisions[division].short.toLowerCase()} enquiry: ${values.name}${values.service ? ` (${values.service})` : ""}`,
+          subject,
           text,
         }),
       });
@@ -113,7 +146,7 @@ export async function sendEnquiry(_prev: ContactState, formData: FormData): Prom
     }
 
     if (!delivered) {
-      console.warn("[contact] No delivery set up (RESEND_API_KEY + CONTACT_TO_EMAIL, or CONTACT_WEBHOOK_URL).", payload);
+      console.warn("[contact] No delivery set up (FORMSPREE_ENDPOINT, RESEND_API_KEY + CONTACT_TO_EMAIL, or CONTACT_WEBHOOK_URL).", payload);
       if (isProduction) {
         return {
           status: "error",

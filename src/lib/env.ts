@@ -1,15 +1,17 @@
 import "server-only";
 
+/** The live domain. */
+const domain = "https://aura-hive.com";
+
 /**
- * The live domain, used for canonical URLs, Open Graph, the sitemap and structured data.
- * On Vercel, set NEXT_PUBLIC_SITE_URL to your custom domain (e.g. https://aurahive.ae).
- * Until you do, the Vercel production URL is used automatically.
+ * The address used for canonical URLs, Open Graph, the sitemap and structured data.
+ * NEXT_PUBLIC_SITE_URL overrides it; otherwise every Vercel deployment uses the live domain
+ * (previews are kept out of Google separately, see isProduction), and local runs use localhost.
  */
-export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "") ||
-  "http://localhost:3000"
-).replace(/\/$/, "");
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL ? domain : "http://localhost:3000")).replace(
+  /\/$/,
+  "",
+);
 
 /** Only the production deployment is indexed by search engines. Vercel preview deployments are not. */
 export const isProduction = process.env.VERCEL_ENV

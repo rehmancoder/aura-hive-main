@@ -37,7 +37,7 @@ export function Faq({
     <section id="faq" data-stage={stage} aria-labelledby="faq-title" className="relative scroll-mt-20 py-24 md:py-36">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-24">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <h2 id="faq-title" className="display text-[clamp(2.75rem,6.5vw,6rem)] text-wax">
+          <h2 id="faq-title" className="display text-[clamp(1.68rem,3.51vw,3.24rem)] text-wax">
             {title}
           </h2>
           <p className="mt-6 max-w-sm text-base leading-relaxed text-wax/70 sm:text-lg">

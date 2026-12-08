@@ -1,5 +1,5 @@
 // Central place for business details and page copy, used by the pages, metadata and structured data.
-// Replace the placeholder values (email, phone, socials) before going live.
+// Replace the placeholder values (phone, WhatsApp) before going live.
 //
 // The site has two sides: Marketing Solutions (/marketing, copy in this file) and
 // Consultancy Solutions (/consultancy, copy in consultancy.ts). The home page (/) lets visitors choose.
@@ -31,17 +31,27 @@ export const site = {
     "CRM automation",
     "CRM management services",
   ],
-  email: "hello@aurahive.ae",
+  email: "info@aura-hive.com",
   phone: "+971 00 000 0000",
   /** WhatsApp number in international format without + or spaces, e.g. "971501234567". Leave empty to hide WhatsApp buttons. */
   whatsapp: "",
   /** Fully online: no shop or office. Markets you mainly serve, used for structured data. */
   areaServed: ["United Arab Emirates", "Worldwide"],
   socials: {
-    instagram: "https://www.instagram.com/aurahive",
-    linkedin: "https://www.linkedin.com/company/aurahive",
+    instagram: "https://www.instagram.com/aurahiveagency",
+    facebook: "https://www.facebook.com/profile.php?id=61595363565562",
+    tiktok: "https://www.tiktok.com/@aurahiveagency",
+    youtube: "https://www.youtube.com/@aurahiveagency",
   },
 } as const;
+
+/** Social profiles in the order they're shown (footer, contact page). Add one here and it appears everywhere. */
+export const socialLinks = [
+  { id: "instagram", label: "Instagram", href: site.socials.instagram },
+  { id: "facebook", label: "Facebook", href: site.socials.facebook },
+  { id: "tiktok", label: "TikTok", href: site.socials.tiktok },
+  { id: "youtube", label: "YouTube", href: site.socials.youtube },
+] as const;
 
 /** Marketing Solutions lives under this path. */
 export const marketingBase = "/marketing";

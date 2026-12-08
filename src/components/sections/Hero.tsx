@@ -21,7 +21,7 @@ export function Hero() {
 
       <div className="relative mx-auto w-full max-w-7xl px-5 pb-16 pt-28 sm:px-8 md:pb-28">
         <div className="max-w-[42rem]">
-          <h1 id="hero-title" className="display text-[clamp(3.25rem,10.5vw,9rem)] text-wax">
+          <h1 id="hero-title" className="display text-[clamp(1.99rem,5.67vw,4.86rem)] text-wax">
             {headline.map((w, i) => (
               <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-top">
                 <span className="word-rise inline-block" style={{ animationDelay: `calc(var(--intro) + ${i * 70}ms)` }}>

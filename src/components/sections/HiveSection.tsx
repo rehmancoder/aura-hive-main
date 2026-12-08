@@ -54,7 +54,7 @@ export function HiveSection({
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="max-w-3xl">
-          <h2 id={`${id}-title`} className="display text-[clamp(2.75rem,7vw,6.5rem)] text-honey">
+          <h2 id={`${id}-title`} className="display text-[clamp(1.68rem,3.78vw,3.51rem)] text-honey">
             {title}
           </h2>
           <p data-statement className="mt-7 text-[clamp(1.4rem,3.2vw,2.6rem)] font-medium leading-[1.25] tracking-tight text-wax">

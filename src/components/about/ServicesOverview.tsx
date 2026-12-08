@@ -31,7 +31,7 @@ export function ServicesOverview({ division }: { division: DivisionId }) {
     <section ref={root} aria-labelledby="what-title" className="relative py-24 md:py-36">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <h2 id="what-title" className="display text-[clamp(2.75rem,7vw,6.5rem)] text-wax">
+          <h2 id="what-title" className="display text-[clamp(1.68rem,3.78vw,3.51rem)] text-wax">
             {about.services.title}
           </h2>
           <div className="max-w-sm">

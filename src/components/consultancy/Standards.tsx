@@ -43,7 +43,7 @@ export function Standards() {
     <section ref={root} id="standards" aria-labelledby="standards-title" className="relative scroll-mt-16 py-24 md:py-36">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <h2 id="standards-title" className="display max-w-3xl text-[clamp(2.75rem,7vw,6.5rem)] text-wax">
+          <h2 id="standards-title" className="display max-w-3xl text-[clamp(1.68rem,3.78vw,3.51rem)] text-wax">
             {standards.title}
           </h2>
           <p className="max-w-sm text-base leading-relaxed text-wax/70 sm:text-lg">{standards.intro}</p>
@@ -58,7 +58,7 @@ export function Standards() {
                 }`}
                 innerClassName="flex h-full flex-col justify-between gap-8"
               >
-                <span className="display text-[clamp(2.6rem,4.6vw,3.75rem)] text-honey">{s.code}</span>
+                <span className="display text-[clamp(1.59rem,2.48vw,2.03rem)] text-honey">{s.code}</span>
                 <span>
                   <span className="block text-lg font-semibold text-wax sm:text-xl">{s.name}</span>
                   <span className="mt-1.5 block text-[15px] leading-relaxed text-wax/70 sm:text-base">{s.body}</span>

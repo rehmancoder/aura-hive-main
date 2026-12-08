@@ -17,8 +17,8 @@
   --color-wax: #ece5d8;
   --color-smoke: #9c9385;
 
-  --font-sans: var(--font-sofia), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-sofia-xc), var(--font-sofia), ui-sans-serif, sans-serif;
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
 
   --ease-honey: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -52,12 +52,13 @@ body {
   border-radius: 4px;
 }
 
-/* Display type: tall, condensed, echoing the logo's vertical bars */
+/* Display type: Outfit, bold and slightly tight. It's round and geometric, so lines need a little
+   air (below ~1 the descenders of g, y and p clip inside the word-reveal masks). */
 .display {
   font-family: var(--font-display);
-  font-weight: 800;
-  line-height: 0.88;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
 }
 
 /* Custom caret for native selects */

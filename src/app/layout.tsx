@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { Outfit } from "next/font/google";
 import { site } from "@/lib/site";
 import { isProduction, siteUrl } from "@/lib/env";
 import { Header } from "@/components/Header";
@@ -8,18 +8,11 @@ import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { Cursor } from "@/components/motion/Cursor";
 import "./globals.css";
 
-// Self-hosted variable fonts: no third-party request, no layout shift.
-const sofia = localFont({
-  src: "../fonts/sofia-sans-latin-wght-normal.woff2",
-  variable: "--font-sofia",
-  weight: "100 900",
-  display: "swap",
-});
-
-const sofiaXC = localFont({
-  src: "../fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2",
-  variable: "--font-sofia-xc",
-  weight: "100 900",
+// Outfit (variable, 100–900) for all text. next/font downloads it at build time and serves it
+// from this site, so visitors make no request to Google and there's no layout shift.
+const outfit = Outfit({
+  subsets: ["latin"],
+  variable: "--font-outfit",
   display: "swap",
 });
 
@@ -71,7 +64,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sofia.variable} ${sofiaXC.variable} antialiased`}>
+    <html lang="en" className={`${outfit.variable} antialiased`}>
       <body className="min-h-dvh">
         {/* Shared by every page. The header follows the address: Marketing, Consultancy, or the home page chooser.
             Each side's layout adds its own footer. */}

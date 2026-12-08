@@ -1,6 +1,7 @@
 import { ContactForm } from "./ContactForm";
 import { CopyEmail } from "./CopyEmail";
 import { Breadcrumb } from "../shared/Breadcrumb";
+import { SocialIcons } from "../shared/SocialIcons";
 import { site } from "@/lib/site";
 import { getDivision, type DivisionId } from "@/lib/divisions";
 
@@ -13,7 +14,7 @@ export function ContactHero({ division }: { division: DivisionId }) {
         <div className="lg:sticky lg:top-28 lg:self-start">
           <Breadcrumb division={division} trail={[{ label: "Contact us" }]} />
 
-          <h1 id="contact-title" className="display text-[clamp(3.25rem,9vw,7.5rem)] text-wax">
+          <h1 id="contact-title" className="display text-[clamp(1.99rem,4.86vw,4.05rem)] text-wax">
             {contact.headline.map((w, i) => (
               <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-top">
                 <span
@@ -57,28 +58,10 @@ export function ContactHero({ division }: { division: DivisionId }) {
 
             <div>
               <h2 className="text-sm font-medium text-wax/60">Follow us</h2>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                <li>
-                  <a
-                    href={site.socials.instagram}
-                    target="_blank"
-                    rel="noopener"
-                    className="inline-block rounded-full border border-wax/15 px-4 py-2 text-[15px] text-wax/85 transition-colors hover:border-honey hover:text-honey"
-                  >
-                    Instagram
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={site.socials.linkedin}
-                    target="_blank"
-                    rel="noopener"
-                    className="inline-block rounded-full border border-wax/15 px-4 py-2 text-[15px] text-wax/85 transition-colors hover:border-honey hover:text-honey"
-                  >
-                    LinkedIn
-                  </a>
-                </li>
-              </ul>
+              <SocialIcons
+                className="mt-3 flex-wrap gap-2.5"
+                linkClassName="flex h-11 w-11 items-center justify-center rounded-full border border-wax/15 text-wax/85 transition-colors hover:border-honey hover:text-honey"
+              />
             </div>
 
             <p className="inline-flex items-center gap-2.5 rounded-full border border-honey/30 bg-ink/60 px-4 py-2 text-sm text-wax backdrop-blur-md">

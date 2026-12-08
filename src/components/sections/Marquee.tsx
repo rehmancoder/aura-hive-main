@@ -49,7 +49,7 @@ export function Marquee({ items, reverse = false, outline = false, label }: Prop
   const row = (hidden: boolean) => (
     <div className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
       {items.map((item) => (
-        <span key={item} className="flex items-center text-[clamp(2.75rem,9vw,8.5rem)]">
+        <span key={item} className="flex items-center text-[clamp(1.68rem,4.86vw,4.59rem)]">
           <span
             className={`display whitespace-nowrap px-6 md:px-10 ${
               outline ? "text-outline" : "text-wax"

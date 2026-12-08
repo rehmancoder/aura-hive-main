@@ -74,7 +74,7 @@ export function Industries({
     <section id="industries" ref={root} aria-labelledby="industries-title" className="relative scroll-mt-16 py-24 md:py-36">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <h2 id="industries-title" className="display max-w-3xl text-[clamp(2.75rem,7vw,6.5rem)] text-wax">
+          <h2 id="industries-title" className="display max-w-3xl text-[clamp(1.68rem,3.78vw,3.51rem)] text-wax">
             {title}
           </h2>
           <p className="max-w-sm text-base leading-relaxed text-wax/70 sm:text-lg">{intro}</p>
@@ -108,7 +108,7 @@ export function Industries({
                     <p className="text-sm font-medium text-honey">
                       {String(i + 1).padStart(2, "0")} of {String(industries.length).padStart(2, "0")}
                     </p>
-                    <h3 className="display mt-3 text-[clamp(2.5rem,5.5vw,5.25rem)] text-wax">{ind.name}</h3>
+                    <h3 className="display mt-3 text-[clamp(1.53rem,2.97vw,2.84rem)] text-wax">{ind.name}</h3>
                     <p className="mt-4 max-w-md text-base leading-relaxed text-wax/75 sm:text-lg">{ind.body}</p>
                   </div>
                   <ul className="space-y-3 border-t border-wax/10 pt-6">

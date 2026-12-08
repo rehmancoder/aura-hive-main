@@ -19,7 +19,7 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
   const id = divisionFromPath(pathname);
-  // On the home page (where visitors choose a side) the bar shows only the logo.
+  // On the home page (where visitors choose a side) there's no division, and no header.
   const d = id ? getDivision(id) : null;
   const onContact = !!d && pathname === d.contactPath;
   const anchor = useRef(0);
@@ -72,6 +72,9 @@ export function Header() {
 
   const showBar = !hidden || menuOpen;
   const menuIsOpen = menuOpen && !!d;
+
+  // The home page (/) has no header: the logo sits in the page itself, above the two doors.
+  if (!d) return null;
 
   return (
     <>
@@ -385,7 +388,7 @@ function MobileMenu({ d, open, onClose }: { d: Division; open: boolean; onClose:
                       aria-expanded={servicesOpen}
                       aria-controls="mobile-services"
                       onClick={() => setServicesOpen((v) => !v)}
-                      className={`display flex w-full items-center justify-between py-4 text-left text-[clamp(2.4rem,9vw,3.75rem)] transition-colors ${
+                      className={`display flex w-full items-center justify-between py-4 text-left text-[clamp(2.04rem,6.75vw,2.81rem)] transition-colors ${
                         servicesOpen ? "text-honey" : "text-wax"
                       }`}
                     >
@@ -439,7 +442,7 @@ function MobileMenu({ d, open, onClose }: { d: Division; open: boolean; onClose:
                     href={item.href}
                     onClick={() => onClose()}
                     aria-current={isCurrent(item.href) ? "page" : undefined}
-                    className={`display block py-4 text-[clamp(2.4rem,9vw,3.75rem)] transition-colors hover:text-honey ${
+                    className={`display block py-4 text-[clamp(2.04rem,6.75vw,2.81rem)] transition-colors hover:text-honey ${
                       isCurrent(item.href) ? "text-honey" : "text-wax"
                     }`}
                   >

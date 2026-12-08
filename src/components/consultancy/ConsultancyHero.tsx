@@ -37,7 +37,7 @@ export function ConsultancyHero() {
             <span aria-hidden className="h-3.5 w-1.5 rounded-full bg-honey" />
             Facilities management consultancy
           </p>
-          <h1 id="hero-title" className="display text-[clamp(3.1rem,9.6vw,8.5rem)] text-wax">
+          <h1 id="hero-title" className="display text-[clamp(1.9rem,5.18vw,4.59rem)] text-wax">
             {headline.map((w, i) => (
               <Fragment key={i}>
                 <span className="inline-block overflow-hidden pb-[0.08em] align-top">

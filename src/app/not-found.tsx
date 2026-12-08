@@ -18,7 +18,7 @@ export default function NotFound() {
         <div aria-hidden className="pointer-events-none absolute -right-32 top-1/4 h-[32rem] w-[32rem] rounded-full bg-honey/10 blur-3xl" />
         <div className="relative mx-auto w-full max-w-7xl px-5 py-32 sm:px-8">
           <LogoMark className="h-16 w-auto text-honey" />
-          <h1 className="display mt-10 max-w-3xl text-[clamp(3rem,9vw,7.5rem)] text-wax">This page is on its way.</h1>
+          <h1 className="display mt-10 max-w-3xl text-[clamp(1.84rem,4.86vw,4.05rem)] text-wax">This page is on its way.</h1>
           <p className="mt-6 max-w-lg text-base leading-relaxed text-wax/75 sm:text-lg">
             We couldn&apos;t find this page. It may not be published yet, or the link may be wrong. Head back to the home
             page, choose a side below, or email us at <span className="select-all text-wax">{site.email}</span>.
