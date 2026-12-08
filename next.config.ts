@@ -37,14 +37,7 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
+  // Tailwind CSS is set up in postcss.config.mjs, which both Turbopack (dev) and webpack (build) read.
 };
 
 export default nextConfig;
