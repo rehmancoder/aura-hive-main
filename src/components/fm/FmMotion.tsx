@@ -76,7 +76,8 @@ export function FmMotion({ children, className }: { children: ReactNode; classNa
   });
 
   return (
-    <main ref={root} id="main" className={className}>
+    // overflow-x-clip: elements waiting to slide in from the right must not widen the page on phones.
+    <main ref={root} id="main" className={`overflow-x-clip ${className ?? ""}`}>
       {children}
     </main>
   );

@@ -151,34 +151,6 @@ export const scenes = {
     pulse: [0, 0],
   },
 
-  /** FM Services home: a home (tower), a leaf, the hive sphere, a wave, dust, then the logo. */
-  fmHome: {
-    shapes: ["tower", "leaf", "hiveSphere", "signalWave", "dust", "logo"],
-    stages: 6,
-    heroBars: false,
-    desktop: [
-      { x: 3.0, y: -0.1, z: 0, s: 0.9 },
-      { x: 3.9, y: -0.2, z: 0, s: 0.85 },
-      { x: 0, y: -0.3, z: -1, s: 1.05 },
-      { x: -3.9, y: -2.0, z: 0, s: 0.62 },
-      { x: 0, y: 0, z: 0, s: 1 },
-      { x: 2.9, y: 0.1, z: 0, s: 0.92 },
-    ],
-    mobile: [
-      { x: 0, y: 1.1, z: 0, s: 0.72 },
-      { x: 0, y: 0.6, z: -1, s: 0.72 },
-      { x: 0, y: 0.4, z: -2, s: 0.7 },
-      { x: 1.2, y: -1.6, z: -1, s: 0.6 },
-      { x: 0, y: 0, z: 0, s: 1 },
-      { x: 0, y: 1.2, z: 0, s: 0.75 },
-    ],
-    opacity: { desktop: [1, 1, 1, 1, 0.55, 1], mobile: [0.8, 0.55, 0.55, 0.33, 0.3, 0.55] },
-    glow: [0.8, 0.25, 0, 0, 0, 1],
-    spin: [0.25, 0.4, 1, 0, 0, 0],
-    wave: [0, 0, 0, 1, 0, 0],
-    pulse: [0, 0, 0, 0, 0, 0],
-  },
-
   /** FM Services services page: a leaf, a home (tower) beside the services, dust, then the logo. */
   fmServices: {
     // Six slots are always filled; only the first `stages` are used.
