@@ -14,6 +14,10 @@ type Props = {
   stage?: number;
   /** Show a link to the contact page under the intro (off on the contact page itself). */
   contactLink?: boolean;
+  /** Space above and below the section. */
+  spacing?: string;
+  /** Background of the questions box. */
+  panel?: string;
 };
 
 /**
@@ -27,6 +31,8 @@ export function Faq({
   intro = "Something else on your mind? Send us your question and we'll get back to you.",
   stage,
   contactLink = true,
+  spacing = "py-24 md:py-36",
+  panel = "bg-ink/70",
 }: Props) {
   const d = getDivision(division);
   const faqs = items ?? d.faqs;
@@ -34,7 +40,7 @@ export function Faq({
   const base = useId();
 
   return (
-    <section id="faq" data-stage={stage} aria-labelledby="faq-title" className="relative scroll-mt-20 py-24 md:py-36">
+    <section id="faq" data-stage={stage} aria-labelledby="faq-title" className={`relative scroll-mt-20 ${spacing}`}>
       <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-24">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <h2 id="faq-title" className="display text-[clamp(1.68rem,3.51vw,3.24rem)] text-wax">
@@ -53,7 +59,7 @@ export function Faq({
           ) : null}
         </div>
 
-        <div className="rounded-[24px] border border-wax/10 bg-ink/70 px-5 backdrop-blur-md sm:px-8 md:rounded-[28px] md:px-10">
+        <div className={`rounded-[24px] border border-wax/10 px-5 backdrop-blur-md sm:px-8 md:rounded-[28px] md:px-10 ${panel}`}>
           {faqs.map((f, i) => {
             const isOpen = open === i;
             const btn = `${base}-q${i}`;

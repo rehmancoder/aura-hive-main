@@ -109,15 +109,17 @@ export function Footer({ division }: { division?: DivisionId }) {
         </div>
       </div>
 
-      {/* Oversized wordmark that bleeds off the bottom edge */}
-      <p
-        aria-hidden
-        data-allow-overflow
-        className="display mt-16 select-none whitespace-nowrap text-center text-[16vw] leading-[0.75] text-comb"
-      >
-        Aura Hive
-      </p>
-      <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-[13px] text-wax/45 sm:flex-row sm:justify-between sm:px-8">
+      {/* Oversized wordmark that bleeds off the bottom edge. FM Services goes without it. */}
+      {d?.id === "fm" ? null : (
+        <p
+          aria-hidden
+          data-allow-overflow
+          className="display mt-16 select-none whitespace-nowrap text-center text-[16vw] leading-[0.75] text-comb"
+        >
+          Aura Hive
+        </p>
+      )}
+      <div className={`mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-[13px] text-wax/45 sm:flex-row sm:justify-between sm:px-8 ${d?.id === "fm" ? "mt-10 md:mt-14" : ""}`}>
         <span>© 2026 {site.legalName}. All rights reserved.</span>
         <span>{d ? d.footer.tagline : "Marketing Solutions and FM Services"}</span>
       </div>

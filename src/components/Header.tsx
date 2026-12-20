@@ -16,6 +16,7 @@ import { findOnPage, lockScroll } from "@/lib/scroll";
 export function Header() {
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [overPhoto, setOverPhoto] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
   const id = divisionFromPath(pathname);
@@ -32,6 +33,8 @@ export function Header() {
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 40);
+      const photo = document.querySelector("[data-photo-hero]");
+      setOverPhoto(!photo || photo.getBoundingClientRect().bottom > 80);
       if (y < 320) {
         setHidden(false);
         anchor.current = y;
@@ -72,13 +75,15 @@ export function Header() {
 
   const showBar = !hidden || menuOpen;
   const menuIsOpen = menuOpen && !!d;
+  // The FM home page opens on a full-width photo: use the light-on-dark colours while the bar is over it.
+  const onPhoto = d?.id === "fm" && pathname === d.base && overPhoto && !menuIsOpen;
 
   // The home page (/) has no header: the logo sits in the page itself, above the two doors.
   if (!d) return null;
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50">
+      <header className={`fixed inset-x-0 top-0 z-50 ${onPhoto ? "theme-dark" : ""}`}>
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:rounded focus:bg-honey focus:px-4 focus:py-2 focus:text-ink"

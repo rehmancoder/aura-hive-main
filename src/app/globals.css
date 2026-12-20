@@ -32,8 +32,8 @@
 /*
   White theme for FM Services (html[data-theme="light"], set from the address).
   The same tokens flip, so every bg-ink / text-wax / border-wax/10 utility follows:
-  ink    #F3F3F3  light gray page background
-  comb   #E6E6E6  deeper gray for alternate bands
+  ink    #F7F7F7  light gray page background
+  comb   #F7F7F7  the same gray, for alternate bands
   card   #FFFFFF  white raised cards, so they lift off the gray
   wax    #16120C  text
   smoke  #6E665A  secondary text
@@ -46,8 +46,8 @@
   --grain: 0.07;
 }
 html[data-theme="light"] {
-  --color-ink: #f3f3f3;
-  --color-comb: #e6e6e6;
+  --color-ink: #f7f7f7;
+  --color-comb: #f7f7f7;
   --color-card: #ffffff;
   --color-wax: #16120c;
   --color-smoke: #6b6b6b;
@@ -62,9 +62,9 @@ html[data-theme="light"] {
 /* Dark feature bands on the light FM pages: soft charcoal (not pure black) with the Marketing gold.
    The tokens flip back to dark inside, so shared components (contact form, cards) fit without changes. */
 .theme-dark {
-  --color-ink: #1f1f1f;
-  --color-comb: #2a2a2a;
-  --color-card: #2a2a2a;
+  --color-ink: #171717;
+  --color-comb: #222222;
+  --color-card: #222222;
   --color-wax: #ece5d8;
   --color-smoke: #9c9385;
   --color-honey: #dfb576;

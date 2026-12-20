@@ -471,7 +471,7 @@ function Backdrop({ light }: { light: boolean }) {
   const get = useThree((s) => s.get);
   useEffect(() => {
     const { gl, scene } = get();
-    const bg = light ? "#f3f3f3" : "#000000"; // matches --color-ink on each theme
+    const bg = light ? "#f7f7f7" : "#000000"; // matches --color-ink on each theme
     gl.setClearColor(bg);
     gl.toneMapping = THREE.ACESFilmicToneMapping;
     gl.toneMappingExposure = 1.05;
