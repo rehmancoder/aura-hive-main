@@ -87,7 +87,6 @@ async function ServiceContent({ division, params }: ServicePageProps & { divisio
     ],
   };
 
-  const isConsultancy = division === "consultancy";
 
   return (
     <>
@@ -95,7 +94,7 @@ async function ServiceContent({ division, params }: ServicePageProps & { divisio
       <BackgroundCanvas shape={detail.shape} />
       <main id="main" className="relative z-10">
         <ServiceHero division={division} service={service} detail={detail} />
-        <Included service={service} />
+        <Included service={service} title={detail.includedTitle} />
         <Steps steps={detail.steps} />
         <Faq
           division={division}
@@ -108,12 +107,13 @@ async function ServiceContent({ division, params }: ServicePageProps & { divisio
           division={division}
           lines={["Let's talk", `${service.title}.`]}
           body={
-            isConsultancy
-              ? `Send us your FM contract and site list. In a free consultation, we'll show you what ${service.title} would cover for your buildings.`
+            division === "fm"
+              ? "Tell us about your property and what you need. We'll arrange a site visit, agree the scope and send you a clear written quote and schedule."
               : `Tell us about your business and your goals. We'll send a short ${service.title} plan with a clear proposal.`
           }
           stage={4}
           href={d.contactHref({ service: service.slug })}
+          label={detail.quoteCta}
         />
       </main>
     </>

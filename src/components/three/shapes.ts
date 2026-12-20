@@ -574,7 +574,7 @@ export const generators = {
     return [p[0], CY + 0.15 + p[1], p[2]];
   },
 
-  /** A leaf with its midrib and veins (energy and sustainability). */
+  /** A leaf with its midrib and veins (landscape care). */
   leaf(r: Rand): Vec {
     const L = 4.6;
     const W = 1.35;

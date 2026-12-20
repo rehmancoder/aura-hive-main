@@ -109,7 +109,7 @@ export function Header() {
             {d ? <DesktopNav d={d} /> : null}
 
             <div className="flex items-center gap-2.5 sm:gap-3">
-              {d ? <SideSwitch current={d.id} className="hidden xl:flex" /> : null}
+              {d ? <SideSwitch current={d.id} className="hidden xl:grid" /> : null}
               {/* On the contact page itself, this jumps to the form instead */}
               {d ? (
                 <Link
@@ -169,18 +169,28 @@ function useIsCurrent() {
   return (href: string) => !href.includes("#") && (href === "/" ? pathname === "/" : pathname.startsWith(href));
 }
 
-/** Two tabs to move between Marketing Solutions and Consultancy Solutions. */
+/** Two tabs to move between Marketing Solutions and FM Services. A pill slides to the current side. */
 function SideSwitch({ current, className = "", onNavigate }: { current: Division["id"]; className?: string; onNavigate?: () => void }) {
+  const sides = Object.values(divisions);
+  const index = Math.max(0, sides.findIndex((x) => x.id === current));
   return (
-    <nav aria-label="Choose a side" className={`items-center rounded-full border border-wax/15 bg-ink/50 p-1 backdrop-blur-md ${className}`}>
-      {Object.values(divisions).map((x) => (
+    <nav
+      aria-label="Choose a side"
+      className={`relative grid-cols-2 items-center rounded-full border border-wax/15 bg-ink/50 p-1 backdrop-blur-md ${className}`}
+    >
+      <span
+        aria-hidden
+        className="absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-wax/[0.12] transition-transform duration-700 ease-[var(--ease-honey)]"
+        style={{ transform: `translateX(${index * 100}%)` }}
+      />
+      {sides.map((x) => (
         <Link
           key={x.id}
           href={x.base}
           onClick={onNavigate}
           aria-current={x.id === current ? "true" : undefined}
-          className={`rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-colors ${
-            x.id === current ? "bg-wax/[0.12] text-honey" : "text-wax/65 hover:text-honey"
+          className={`relative whitespace-nowrap rounded-full px-3.5 py-1.5 text-center text-[13px] font-semibold transition-colors duration-500 ${
+            x.id === current ? "text-honey" : "text-wax/65 hover:text-honey"
           }`}
         >
           {x.short}
@@ -274,10 +284,14 @@ function DesktopNav({ d }: { d: Division }) {
               <div
                 id="services-menu"
                 className={`absolute left-1/2 top-full -translate-x-1/2 pt-1 transition-[opacity,transform,visibility] duration-300 ease-[var(--ease-honey)] ${
-                  d.groups.length > 3 ? "w-[min(70rem,calc(100vw-3rem))]" : "w-[min(58rem,calc(100vw-3rem))]"
+                  d.groups.length > 3
+                    ? "w-[min(70rem,calc(100vw-3rem))]"
+                    : d.groups.length === 1
+                      ? "w-[min(30rem,calc(100vw-3rem))]"
+                      : "w-[min(58rem,calc(100vw-3rem))]"
                 } ${open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"}`}
               >
-                <div className="overflow-hidden rounded-[28px] border border-wax/12 bg-comb/95 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)] backdrop-blur-xl">
+                <div className="overflow-hidden rounded-[28px] border border-wax/12 bg-comb/95 shadow-[0_30px_80px_-20px_var(--shadow-deep)] backdrop-blur-xl">
                   <div className="grid gap-2 p-3" style={{ gridTemplateColumns: `repeat(${d.groups.length}, minmax(0, 1fr))` }}>
                     {d.groups.map((g, gi) => (
                       <div key={g.title} className={`rounded-[20px] ${d.groups.length > 3 ? "p-3" : "p-4"}`}>
@@ -375,7 +389,7 @@ function MobileMenu({ d, open, onClose }: { d: Division; open: boolean; onClose:
         className="relative flex h-full flex-col overflow-y-auto overscroll-contain px-5 pb-[max(2rem,env(safe-area-inset-bottom))] pt-24 sm:px-8 md:pt-28"
       >
         <div className="menu-item mb-6" style={{ "--i": 0 } as React.CSSProperties}>
-          <SideSwitch current={d.id} className="flex w-fit" onNavigate={() => onClose()} />
+          <SideSwitch current={d.id} className="grid w-fit" onNavigate={() => onClose()} />
         </div>
         <nav aria-label="Mobile" className="flex-1">
           <ul className="divide-y divide-wax/10 border-y border-wax/10">

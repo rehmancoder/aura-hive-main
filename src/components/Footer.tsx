@@ -23,7 +23,7 @@ export function Footer({ division }: { division?: DivisionId }) {
             </span>
           </Link>
           <p className="mt-4 max-w-xs text-[15px] leading-relaxed">
-            {d ? d.footer.blurb : "Two teams under one name: Marketing Solutions and Consultancy Solutions."}
+            {d ? d.footer.blurb : "Two teams under one name: Marketing Solutions and FM Services."}
           </p>
           {d ? (
             <Link
@@ -119,8 +119,11 @@ export function Footer({ division }: { division?: DivisionId }) {
       </p>
       <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-[13px] text-wax/45 sm:flex-row sm:justify-between sm:px-8">
         <span>© 2026 {site.legalName}. All rights reserved.</span>
-        <span>{d ? d.footer.tagline : "Marketing Solutions and Consultancy Solutions"}</span>
+        <span>{d ? d.footer.tagline : "Marketing Solutions and FM Services"}</span>
       </div>
+      {d?.footer.licence ? (
+        <p className="mx-auto max-w-7xl border-t border-wax/10 px-5 py-5 text-[13px] leading-relaxed text-wax/55 sm:px-8">{d.footer.licence}</p>
+      ) : null}
     </footer>
   );
 }

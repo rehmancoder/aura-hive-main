@@ -7,7 +7,7 @@ import { divisions, type DivisionId } from "@/lib/divisions";
 export type ContactState = {
   status: "idle" | "success" | "error";
   message?: string;
-  fieldErrors?: Partial<Record<"name" | "email" | "message", string>>;
+  fieldErrors?: Partial<Record<"name" | "email" | "phone" | "location" | "message", string>>;
   values?: Record<string, string>;
 };
 
@@ -44,8 +44,10 @@ export async function sendEnquiry(_prev: ContactState, formData: FormData): Prom
   const started = Number(get("started"));
   if (started && Date.now() - started < 2500) return thanks;
 
-  const division: DivisionId = get("division") === "consultancy" ? "consultancy" : "marketing";
-  const side = divisions[division].name;
+  const division: DivisionId = get("division") === "fm" ? "fm" : "marketing";
+  const d = divisions[division];
+  const side = d.name;
+  const isFm = division === "fm";
 
   const values = {
     name: get("name").slice(0, 120),
@@ -54,26 +56,30 @@ export async function sendEnquiry(_prev: ContactState, formData: FormData): Prom
     company: get("company").slice(0, 120),
     service: get("service").slice(0, 120),
     budget: get("budget").slice(0, 60),
-    sector: get("sector").slice(0, 80),
-    engagement: get("engagement").slice(0, 80),
+    propertyType: get("propertyType").slice(0, 40),
+    location: get("location").slice(0, 160),
     message: get("message").slice(0, 4000),
   };
 
   const fieldErrors: ContactState["fieldErrors"] = {};
   if (values.name.length < 2) fieldErrors.name = "Enter your name.";
   if (!EMAIL_RE.test(values.email)) fieldErrors.email = "Enter an email address like name@company.com.";
+  if (d.form.phoneRequired && values.phone.replace(/\D/g, "").length < 7)
+    fieldErrors.phone = "Enter a phone or WhatsApp number we can call about the site visit.";
+  if (d.form.location && values.location.length < 2) fieldErrors.location = "Enter the area and city of your property.";
   if (values.message.length < 10)
-    fieldErrors.message =
-      division === "consultancy"
-        ? "Tell us a little about your buildings (10 characters or more)."
-        : "Tell us a little about your goals (10 characters or more).";
+    fieldErrors.message = isFm
+      ? "Tell us a little about your property and what you need (10 characters or more)."
+      : "Tell us a little about your goals (10 characters or more).";
 
   if (Object.keys(fieldErrors).length) {
     return { status: "error", message: "Check the highlighted fields and send again.", fieldErrors, values };
   }
 
   const payload = { ...values, division: side, source: `Website contact form (${side})`, receivedAt: new Date().toISOString() };
-  const subject = `New ${divisions[division].short.toLowerCase()} enquiry: ${values.name}${values.service ? ` (${values.service})` : ""}`;
+  const subject = isFm
+    ? `New quote request: ${values.name}${values.service ? ` (${values.service})` : ""}`
+    : `New ${d.short.toLowerCase()} enquiry: ${values.name}${values.service ? ` (${values.service})` : ""}`;
   const resendKey = process.env.RESEND_API_KEY;
   const toEmail = process.env.CONTACT_TO_EMAIL;
   const hook = process.env.CONTACT_WEBHOOK_URL;
@@ -92,11 +98,10 @@ export async function sendEnquiry(_prev: ContactState, formData: FormData): Prom
           name: values.name,
           email: values.email,
           "Phone / WhatsApp": values.phone || "Not given",
-          Company: values.company || "Not given",
           Service: values.service || "Not sure yet",
-          ...(division === "marketing"
-            ? { "Monthly budget": values.budget || "Prefer not to say" }
-            : { Sector: values.sector || "Not given", "Engagement model": values.engagement || "Not sure yet" }),
+          ...(isFm
+            ? { "Property type": values.propertyType || "Not given", Location: values.location }
+            : { Company: values.company || "Not given", "Monthly budget": values.budget || "Prefer not to say" }),
           message: values.message,
         }),
       });
@@ -111,11 +116,10 @@ export async function sendEnquiry(_prev: ContactState, formData: FormData): Prom
         `Name: ${values.name}`,
         `Email: ${values.email}`,
         `Phone / WhatsApp: ${values.phone || "Not given"}`,
-        `Company: ${values.company || "Not given"}`,
         `Service: ${values.service || "Not sure yet"}`,
-        ...(division === "marketing"
-          ? [`Monthly budget: ${values.budget || "Prefer not to say"}`]
-          : [`Sector: ${values.sector || "Not given"}`, `Engagement model: ${values.engagement || "Not sure yet"}`]),
+        ...(isFm
+          ? [`Property type: ${values.propertyType || "Not given"}`, `Location: ${values.location}`]
+          : [`Company: ${values.company || "Not given"}`, `Monthly budget: ${values.budget || "Prefer not to say"}`]),
         "",
         "Message:",
         values.message,

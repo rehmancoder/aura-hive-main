@@ -53,12 +53,28 @@ export function ServiceHero({ division, service, detail }: { division: DivisionI
           >
             {detail.intro}
           </p>
+          {detail.waysToBook?.length ? (
+            <div className="fade-rise mt-8" style={{ animationDelay: "calc(var(--intro) + 720ms)" }}>
+              <h2 className="text-sm font-semibold text-honey">Ways to book</h2>
+              <ul className="mt-3 flex flex-wrap gap-2.5">
+                {detail.waysToBook.map((w) => (
+                  <li
+                    key={w}
+                    className="rounded-full border border-wax/15 bg-ink/60 px-4 py-2.5 text-[15px] font-semibold text-wax backdrop-blur-md"
+                  >
+                    {w}
+                  </li>
+                ))}
+              </ul>
+              {detail.promise ? <p className="mt-4 max-w-[36rem] text-base font-medium leading-relaxed text-honey">{detail.promise}</p> : null}
+            </div>
+          ) : null}
           <div className="fade-rise mt-9 flex flex-wrap items-center gap-3" style={{ animationDelay: "calc(var(--intro) + 800ms)" }}>
             <MagneticLink
               href={d.contactHref({ service: service.slug })}
               className="inline-block rounded-full bg-honey px-7 py-4 text-base font-semibold text-ink transition-colors hover:bg-wax sm:px-8"
             >
-              {d.cta}
+              {detail.quoteCta ?? d.cta}
             </MagneticLink>
             <span className="rounded-full border border-wax/15 bg-ink/50 px-4 py-2.5 text-sm text-wax/75 backdrop-blur-md">
               Part of {group.title}

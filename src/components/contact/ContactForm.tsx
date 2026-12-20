@@ -12,7 +12,7 @@ const fieldBase =
 
 /**
  * The enquiry form for one side of the business. Links like /marketing/contact?service=google-ads
- * or /consultancy/contact?plan=retender pre-select the service or describe the chosen combination.
+ * or /fm/contact?plan=both pre-select the service or describe the chosen combination.
  */
 export function ContactForm({ division }: { division: DivisionId }) {
   const d = getDivision(division);
@@ -39,6 +39,8 @@ export function ContactForm({ division }: { division: DivisionId }) {
 
     const plan = d.plans.find((c) => c.id === params.get("plan"));
     const message = f.elements.namedItem("message") as HTMLTextAreaElement | null;
+    // A plan that covers several services picks "Both" where the form offers it (FM Services).
+    if (plan && select && plan.slugs.length > 1 && Array.from(select.options).some((o) => o.value === "Both")) select.value = "Both";
     if (plan && message && !message.value) {
       const names = plan.slugs.map((s) => d.services.find((x) => x.slug === s)!.title).join(", ");
       message.value = `I'm interested in "${plan.title}" (${names}). `;
@@ -94,12 +96,43 @@ export function ContactForm({ division }: { division: DivisionId }) {
         <Field label="Email" name="email" error={err.email}>
           <input id="email" name="email" type="email" inputMode="email" autoComplete="email" required maxLength={160} defaultValue={v.email} className={fieldBase} aria-invalid={!!err.email} aria-describedby={err.email ? "email-error" : undefined} />
         </Field>
-        <Field label="Phone or WhatsApp" name="phone" optional>
-          <input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={40} defaultValue={v.phone} placeholder="+971" className={fieldBase} />
+        <Field label="Phone or WhatsApp" name="phone" optional={!d.form.phoneRequired} error={err.phone}>
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            required={d.form.phoneRequired}
+            maxLength={40}
+            defaultValue={v.phone}
+            placeholder="+971"
+            className={fieldBase}
+            aria-invalid={!!err.phone}
+            aria-describedby={err.phone ? "phone-error" : undefined}
+          />
         </Field>
-        <Field label="Company or brand" name="company" optional>
-          <input id="company" name="company" autoComplete="organization" maxLength={120} defaultValue={v.company} className={fieldBase} />
-        </Field>
+        {d.form.company ? (
+          <Field label="Company or brand" name="company" optional>
+            <input id="company" name="company" autoComplete="organization" maxLength={120} defaultValue={v.company} className={fieldBase} />
+          </Field>
+        ) : null}
+        {d.form.location ? (
+          <Field label={d.form.location.label} name="location" error={err.location}>
+            <input
+              id="location"
+              name="location"
+              autoComplete="address-level2"
+              required
+              maxLength={160}
+              defaultValue={v.location}
+              placeholder={d.form.location.placeholder}
+              className={fieldBase}
+              aria-invalid={!!err.location}
+              aria-describedby={err.location ? "location-error" : undefined}
+            />
+          </Field>
+        ) : null}
         {d.form.selects.map((f) => (
           <div key={f.name} className={f.wide ? "sm:col-span-2" : undefined}>
             <Field label={f.label} name={f.name} optional={f.optional}>

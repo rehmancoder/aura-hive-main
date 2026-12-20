@@ -202,7 +202,17 @@ function HiveFloor({ motion, fade: fadeRef }: { motion: number; fade: React.RefO
 }
 
 /* ---------------- Soft additive aura behind the logo ---------------- */
-function Aura({ morph, fade, scene }: { morph: React.RefObject<number>; fade: React.RefObject<number>; scene: SceneConfig }) {
+function Aura({
+  morph,
+  fade,
+  scene,
+  light,
+}: {
+  morph: React.RefObject<number>;
+  fade: React.RefObject<number>;
+  scene: SceneConfig;
+  light: boolean;
+}) {
   const sprite = useRef<THREE.Sprite>(null);
   const texture = useMemo(() => {
     const size = 256;
@@ -222,11 +232,17 @@ function Aura({ morph, fade, scene }: { morph: React.RefObject<number>; fade: Re
   useFrame(() => {
     const m = morph.current;
     const on = scene.heroBars ? Math.max(1 - fade.current, at(scene.glow, m)) : at(scene.glow, m);
-    if (sprite.current) (sprite.current.material as THREE.SpriteMaterial).opacity = on;
+    if (sprite.current) (sprite.current.material as THREE.SpriteMaterial).opacity = light ? on * 0.55 : on;
   });
   return (
     <sprite ref={sprite} position={[0, 2.4, -1.8]} scale={[9, 9, 1]}>
-      <spriteMaterial map={texture} transparent depthWrite={false} blending={THREE.AdditiveBlending} />
+      <spriteMaterial
+        map={texture}
+        transparent
+        depthWrite={false}
+        // Additive light disappears on white: there the glow is a soft warm tint instead.
+        blending={light ? THREE.NormalBlending : THREE.AdditiveBlending}
+      />
     </sprite>
   );
 }
@@ -316,12 +332,14 @@ function Swarm({
   morph,
   mobile,
   scene,
+  light,
 }: {
   count: number;
   motion: number;
   morph: React.RefObject<number>;
   mobile: boolean;
   scene: SceneConfig;
+  light: boolean;
 }) {
   const { shapes, rand } = useMemo(() => buildShapes(scene.shapes, count), [scene, count]);
   const geometry = useMemo(() => {
@@ -344,22 +362,23 @@ function Swarm({
         fragmentShader: fragment,
         transparent: true,
         depthWrite: false,
-        blending: THREE.AdditiveBlending,
+        blending: light ? THREE.NormalBlending : THREE.AdditiveBlending,
         uniforms: {
           uMorph: { value: 0 },
           uTime: { value: 0 },
           uSize: { value: 62 },
           uPixelRatio: { value: 1 },
           uMouse: { value: new THREE.Vector3(99, 99, 0) },
-          uColorA: { value: new THREE.Color("#DFB576") },
-          uColorB: { value: new THREE.Color("#FFF1D6") },
+          // On white: warm gold with darker bronze sparks, so the shapes read without a glow.
+          uColorA: { value: new THREE.Color(light ? "#C8954E" : "#DFB576") },
+          uColorB: { value: new THREE.Color(light ? "#7A5222" : "#FFF1D6") },
           uOpacity: { value: 1 },
           uWave: { value: 0 },
           uPulse: { value: 0 },
           uLast: { value: scene.stages - 1 },
         },
       }),
-    [scene],
+    [scene, light],
   );
 
   const points = useRef<THREE.Points>(null);
@@ -375,7 +394,8 @@ function Swarm({
     u.uTime.value = state.clock.elapsedTime * motion;
     u.uPixelRatio.value = state.gl.getPixelRatio();
     // Quieter behind text on phones; brighter where the swarm is the focus.
-    u.uOpacity.value = at(mobile ? scene.opacity.mobile : scene.opacity.desktop, m);
+    const o = at(mobile ? scene.opacity.mobile : scene.opacity.desktop, m);
+    u.uOpacity.value = light ? Math.min(1, o * 1.15) : o;
     u.uWave.value = at(scene.wave, m);
     u.uPulse.value = at(scene.pulse, m);
 
@@ -394,7 +414,7 @@ function Swarm({
 }
 
 /* ---------------- Rig: camera, stage transforms, scroll → morph ---------------- */
-function Rig({ motion, scene }: { motion: number; scene: SceneConfig }) {
+function Rig({ motion, scene, light }: { motion: number; scene: SceneConfig; light: boolean }) {
   const get = useThree((s) => s.get);
   const size = useThree((s) => s.size);
   const stage = useRef<THREE.Group>(null);
@@ -432,18 +452,32 @@ function Rig({ motion, scene }: { motion: number; scene: SceneConfig }) {
 
   return (
     <group ref={stage}>
-      <Aura morph={morph} fade={fade} scene={scene} />
+      <Aura morph={morph} fade={fade} scene={scene} light={light} />
       {scene.heroBars ? (
         <>
           <Bars motion={motion} fade={fade} />
           <HiveFloor motion={motion} fade={fade} />
         </>
       ) : null}
-      <Swarm count={mobile ? 4200 : 9000} motion={motion} morph={morph} mobile={mobile} scene={scene} />
+      <Swarm count={mobile ? 4200 : 9000} motion={motion} morph={morph} mobile={mobile} scene={scene} light={light} />
       <pointLight position={[0, 3, 3]} intensity={18} color="#ffd59a" distance={14} />
       <pointLight position={[-4, 6, -2]} intensity={10} color="#ffffff" distance={16} />
     </group>
   );
+}
+
+/** Clear colour and fog: black for Marketing, white for FM Services. */
+function Backdrop({ light }: { light: boolean }) {
+  const get = useThree((s) => s.get);
+  useEffect(() => {
+    const { gl, scene } = get();
+    const bg = light ? "#f3f3f3" : "#000000"; // matches --color-ink on each theme
+    gl.setClearColor(bg);
+    gl.toneMapping = THREE.ACESFilmicToneMapping;
+    gl.toneMappingExposure = 1.05;
+    scene.fog = new THREE.Fog(bg, 10, 24);
+  }, [get, light]);
+  return null;
 }
 
 const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
@@ -459,7 +493,15 @@ function usePrefersReducedMotion() {
   );
 }
 
-export default function Experience({ scene = "home", shape }: { scene?: SceneName; shape?: ShapeName }) {
+export default function Experience({
+  scene = "home",
+  shape,
+  light = false,
+}: {
+  scene?: SceneName;
+  shape?: ShapeName;
+  light?: boolean;
+}) {
   const config = useMemo(() => (shape ? serviceScene(shape) : scenes[scene]), [scene, shape]);
   const reduced = usePrefersReducedMotion();
   const motion = reduced ? 0 : 1;
@@ -480,18 +522,15 @@ export default function Experience({ scene = "home", shape }: { scene?: SceneNam
       gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }}
       eventSource={typeof document !== "undefined" ? document.body : undefined}
       eventPrefix="client"
-      onCreated={({ gl, scene, setFrameloop: set }) => {
+      onCreated={({ setFrameloop: set }) => {
         setFrameloop.current = set;
-        gl.setClearColor("#000000");
-        gl.toneMapping = THREE.ACESFilmicToneMapping;
-        gl.toneMappingExposure = 1.05;
-        scene.fog = new THREE.Fog("#000000", 10, 24);
       }}
       fallback={null}
       aria-hidden
     >
+      <Backdrop light={light} />
       <ambientLight intensity={0.15} />
-      <Rig motion={motion} scene={config} />
+      <Rig motion={motion} scene={config} light={light} />
     </Canvas>
   );
 }

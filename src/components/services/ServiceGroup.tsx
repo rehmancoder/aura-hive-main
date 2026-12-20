@@ -62,7 +62,7 @@ export function ServiceGroup({ division, index, stage }: Props) {
         <div className="lg:sticky lg:top-28 lg:self-start">
           <div className="flex items-center gap-3 text-[15px] font-medium text-honey">
             <GroupMark index={index} total={d.groups.length} className="h-5" barClassName="w-[4px]" dim="bg-honey/30" />
-            Group {index + 1} of {d.groups.length}
+            {d.groups.length > 1 ? `Group ${index + 1} of ${d.groups.length}` : "Our services"}
           </div>
           <h2 id={`${group.id}-title`} className="display mt-5 text-[clamp(1.68rem,3.51vw,3.24rem)] text-wax">
             {group.title}
@@ -107,7 +107,7 @@ export function ServiceGroup({ division, index, stage }: Props) {
                 <p className="mt-2 text-base font-medium text-honey sm:text-lg">{s.short}</p>
                 <p className="mt-5 max-w-xl text-base leading-relaxed text-wax/75 sm:text-lg">{s.body}</p>
 
-                <h4 className="mt-8 text-sm font-semibold text-wax/90">What&apos;s included</h4>
+                <h4 className="mt-8 text-sm font-semibold text-wax/90">{d.details[s.slug]?.includedTitle ?? "What's included"}</h4>
                 <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                   {s.includes.map((item) => (
                     <li key={item} className="flex items-start gap-3 text-[15px] leading-snug text-wax/85 sm:text-base">

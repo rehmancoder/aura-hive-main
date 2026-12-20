@@ -35,7 +35,7 @@ export function ContactPage({ division }: { division: DivisionId }) {
           "@id": `${siteUrl}${d.orgId}`,
           contactPoint: {
             "@type": "ContactPoint",
-            contactType: division === "consultancy" ? "customer service" : "sales",
+            contactType: division === "fm" ? "customer service" : "sales",
             email: site.email,
             availableLanguage: ["English"],
             areaServed: site.areaServed,

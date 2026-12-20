@@ -11,14 +11,14 @@ const doors = [
     highlights: ["Google Ads", "Meta Ads", "Social media", "Branding", "AI video", "CRM automation"],
   },
   {
-    d: divisions.consultancy,
-    eyebrow: "For owners of buildings, hotels and resorts",
-    highlights: ["FM consultancy", "SLAs and KPIs", "Audits", "HSE and fire safety", "ISO and IMS", "Guest experience"],
+    d: divisions.fm,
+    eyebrow: "Property and landscape care",
+    highlights: ["Landscape care", "Lawns and planting", "Irrigation checks", "Property checks", "Vacant property care", "Move-in and move-out"],
   },
 ] as const;
 
 /**
- * The home page: two doors, Marketing Solutions and Consultancy Solutions, either side of the gold logo.
+ * The home page: two doors, Marketing Solutions and FM Services, either side of the gold logo.
  * Hovering one door dims the other.
  */
 export function Doors() {
@@ -36,7 +36,7 @@ export function Doors() {
             Aura Hive Creative Solutions L.L.C
           </p>
           <h1 id="gateway-title" className="display mx-auto mt-4 max-w-4xl text-[clamp(2.25rem,4.5vw,4rem)] text-wax lg:mt-[1.5svh] lg:text-[clamp(2rem,min(4.5vw,5.5svh),4rem)]">
-            {["Marketing", "and", "consultancy,", "under", "one", "hive."].map((w, i, all) => (
+            {["Marketing", "and", "FM", "services,", "under", "one", "hive."].map((w, i, all) => (
               <Fragment key={i}>
                 <span className="inline-block overflow-hidden pb-[0.08em] align-top">
                   <span
@@ -73,10 +73,11 @@ export function Doors() {
                       <span aria-hidden className="h-4 w-[2px] rounded-full bg-honey/50" />
                       {eyebrow}
                     </p>
-                    {/* Sized so "Consultancy" fits the card in Outfit, which is much wider than a condensed face. */}
+                    {/* Sized so the longest word fits the card in Outfit, which is much wider than a condensed face.
+                        The last word of the name goes on its own gold line: "Marketing / Solutions", "FM / Services". */}
                     <h2 className="display mt-5 text-[clamp(2rem,8vw,2.75rem)] text-wax md:text-[clamp(1.75rem,3.2vw,3rem)] lg:mt-[2svh] lg:text-[clamp(1.75rem,min(3.2vw,4.8svh),3rem)]">
-                      {d.short}
-                      <span className="block text-honey">Solutions</span>
+                      {d.name.slice(0, d.name.lastIndexOf(" "))}
+                      <span className="block text-honey">{d.name.slice(d.name.lastIndexOf(" ") + 1)}</span>
                     </h2>
                     <p className="mt-5 max-w-md text-base leading-relaxed text-wax/75 sm:text-lg lg:mt-[1.8svh] lg:text-[clamp(0.95rem,2.2svh,1.125rem)]">{d.summary}</p>
                   </div>

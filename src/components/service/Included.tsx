@@ -5,8 +5,8 @@ import { gsap, useGsap } from "@/lib/motion";
 import type { Service } from "@/lib/site";
 import { TiltCard } from "../motion/TiltCard";
 
-/** What's included: four tiles that rise into place, with the service's outlined word drifting behind them. */
-export function Included({ service }: { service: Service }) {
+/** What's included: tiles that rise into place, with the service's outlined word drifting behind them. */
+export function Included({ service, title = "What's included" }: { service: Service; title?: string }) {
   const root = useRef<HTMLElement>(null);
 
   useGsap(root, (el) => {
@@ -40,7 +40,7 @@ export function Included({ service }: { service: Service }) {
       <div className="relative mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <div>
           <h2 id="included-title" className="display text-[clamp(1.68rem,3.51vw,3.24rem)] text-wax">
-            What&apos;s included
+            {title}
           </h2>
           <p className="mt-5 max-w-sm text-base leading-relaxed text-wax/75 sm:text-lg">{service.body}</p>
           <ul className="mt-6 flex flex-wrap gap-2" aria-label={`${service.title} covers`}>

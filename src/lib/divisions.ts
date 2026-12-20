@@ -2,19 +2,19 @@
 // take a division id and read their links and copy from here.
 
 import {
-  consultancyBase,
-  consultancyContact,
-  consultancyContactPath,
-  consultancyDetails,
-  consultancyFaqs,
-  consultancyGroups,
-  consultancyHome,
-  consultancyIndustries,
-  consultancyServicePath,
-  consultancyServices,
-  consultancyServicesPage,
-  engagementModels,
-} from "./consultancy";
+  fmBase,
+  fmContact,
+  fmContactPath,
+  fmDetails,
+  fmFaqs,
+  fmGroups,
+  fmHome,
+  fmLicence,
+  fmServicePath,
+  fmServices,
+  fmServicesPage,
+  fmUpcomingPath,
+} from "./fm";
 import {
   contactPage,
   contactPath,
@@ -31,7 +31,7 @@ import {
   type ServiceDetail,
 } from "./site";
 
-export type DivisionId = "marketing" | "consultancy";
+export type DivisionId = "marketing" | "fm";
 
 type Group = { id: string; title: string; intro: string; slugs: readonly string[]; items: readonly Service[] };
 type Plan = { id: string; title: string; body: string; slugs: readonly string[] };
@@ -39,7 +39,7 @@ type Link = { label: string; href: string };
 type NavItem = Link & { dropdown?: boolean };
 
 export type FormSelect = {
-  name: "service" | "budget" | "sector" | "engagement";
+  name: "service" | "budget" | "propertyType";
   label: string;
   /** First option, sent as an empty value. */
   empty: string;
@@ -51,9 +51,9 @@ export type FormSelect = {
 
 export type Division = {
   id: DivisionId;
-  /** "Marketing Solutions" */
+  /** "Marketing Solutions" / "FM Services" */
   name: string;
-  /** "Marketing" */
+  /** "Marketing" / "FM Services" */
   short: string;
   /** One line under the name on the home page chooser and in the footer. */
   summary: string;
@@ -83,13 +83,26 @@ export type Division = {
   orgId: string;
   faqs: readonly { q: string; a: string }[];
   finalCta: { lines: [string, string]; body: string };
-  footer: { blurb: string; links: readonly Link[]; note: string; tagline: string };
+  footer: {
+    blurb: string;
+    links: readonly Link[];
+    note: string;
+    tagline: string;
+    /** Licensed activities, shown in the bottom line of the footer. */
+    licence?: string;
+  };
   form: {
     title: string;
     messageLabel: string;
     placeholder: string;
     selects: readonly FormSelect[];
     successNote: string;
+    /** Ask for a company or brand name (optional field). */
+    company: boolean;
+    /** Phone number is required instead of optional. */
+    phoneRequired?: boolean;
+    /** Required free-text field for where the property is. */
+    location?: { label: string; placeholder: string };
   };
   contact: { badge: string; headline: readonly string[]; highlight: string; body: string };
 };
@@ -150,80 +163,91 @@ export const marketing: Division = {
       },
     ],
     successNote: "While you wait, you can read more about how we work.",
+    company: true,
   },
   contact: { badge: contactPage.badge, ...contactPage.hero },
 };
 
-export const consultancy: Division = {
-  id: "consultancy",
-  name: "Consultancy Solutions",
-  short: "Consultancy",
-  summary: "Independent facilities management, ISO and IMS, hospitality and wellness consultancy for owners.",
-  base: consultancyBase,
-  servicesPath: `${consultancyBase}/services`,
-  aboutPath: `${consultancyBase}/about`,
-  contactPath: consultancyContactPath,
-  servicePath: consultancyServicePath,
-  contactHref: withQuery(consultancyContactPath),
-  services: consultancyServices,
-  groups: consultancyGroups,
-  details: consultancyDetails,
-  plans: consultancyServicesPage.combos.items,
+export const fm: Division = {
+  id: "fm",
+  name: "FM Services",
+  short: "FM Services",
+  summary: "Landscape care and maintenance, and residential property care, with clear schedules and reliable follow-up.",
+  base: fmBase,
+  servicesPath: `${fmBase}/services`,
+  aboutPath: `${fmBase}/about`,
+  contactPath: fmContactPath,
+  servicePath: fmServicePath,
+  contactHref: withQuery(fmContactPath),
+  services: fmServices,
+  groups: fmGroups,
+  details: fmDetails,
+  plans: fmServicesPage.combos.items,
   nav: [
-    { label: "Services", href: `${consultancyBase}/services`, dropdown: true },
-    { label: "About us", href: `${consultancyBase}/about` },
-    { label: "How we work", href: `${consultancyBase}#process` },
-    { label: "Contact us", href: consultancyContactPath },
+    { label: "Services", href: `${fmBase}/services`, dropdown: true },
+    { label: "About us", href: `${fmBase}/about` },
+    { label: "How we work", href: `${fmBase}#process` },
+    { label: "Contact us", href: fmContactPath },
+    { label: "Upcoming services", href: fmUpcomingPath },
   ],
-  cta: "Book a consultation",
-  menuNote: "Not sure what you need? Send us your FM contract and site list for a free consultation.",
-  reachNote: "Free first consultation. Email us at",
-  countWord: "eleven",
-  seoSuffix: "Aura Hive gives owners independent facilities management, ISO and hospitality consultancy.",
-  orgId: `${consultancyBase}#business`,
-  faqs: consultancyFaqs,
-  finalCta: { lines: consultancyHome.cta.lines, body: consultancyHome.cta.body },
+  cta: "Request a quote",
+  menuNote: "Not sure what you need? Tell us about your property and we'll arrange a site visit.",
+  reachNote: "We visit before we quote. Email us at",
+  countWord: "our",
+  seoSuffix: "Aura Hive provides landscape care and maintenance and residential property care.",
+  orgId: `${fmBase}#business`,
+  faqs: fmFaqs,
+  finalCta: { lines: fmHome.cta.lines, body: fmHome.cta.body },
   footer: {
-    blurb: "Independent facilities management consultancy: FM contracts, audits, HSE, energy, ISO and guest experience.",
+    blurb: "Landscape care and maintenance, and residential property care for homes, communities and residential developments.",
     links: [
-      { label: "Consultancy home", href: consultancyBase },
-      { label: "About us", href: `${consultancyBase}/about` },
-      { label: "All services", href: `${consultancyBase}/services` },
-      { label: "Industries we support", href: `${consultancyBase}#industries` },
-      { label: "FAQ", href: `${consultancyBase}#faq` },
-      { label: "Contact us", href: consultancyContactPath },
+      { label: "FM Services home", href: fmBase },
+      { label: "About us", href: `${fmBase}/about` },
+      { label: "All services", href: `${fmBase}/services` },
+      { label: "How we work", href: `${fmBase}#process` },
+      { label: "Upcoming services", href: fmUpcomingPath },
+      { label: "Request a quote", href: fmContactPath },
     ],
-    note: "International standards first, with every site mapped to local law. Site audits in person, reporting online.",
-    tagline: "Independent advice for buildings that work",
+    note: "Scheduled visits, trained teams and a report after each visit, with one point of contact for your property.",
+    tagline: "Property and Landscape Care",
+    licence: fmLicence,
   },
   form: {
-    title: "Tell us about your buildings",
-    messageLabel: "What would you like help with?",
-    placeholder:
-      "For example: two residential towers with an integrated FM contract ending in June. We want to check performance before we renew.",
+    title: "Request a quote",
+    messageLabel: "What do you need?",
+    placeholder: "For example: a villa with a front and back garden. We'd like a monthly plan for lawn care and planting.",
     selects: [
       {
-        name: "service",
-        label: "Which service do you need?",
-        empty: "Not sure yet",
-        options: consultancyServices.map((s) => s.title),
-        wide: true,
+        name: "propertyType",
+        label: "Property type",
+        empty: "Choose one",
+        optional: true,
+        options: ["Villa", "Apartment", "Community", "Other"],
       },
-      { name: "sector", label: "Sector", empty: "Choose a sector", optional: true, options: [...consultancyIndustries.map((i) => i.name), "Other"] },
-      { name: "engagement", label: "Engagement model", empty: "Not sure yet", optional: true, options: engagementModels.map((m) => m.title) },
+      {
+        name: "service",
+        label: "Service",
+        empty: "Not sure yet",
+        options: [...fmServices.map((s) => s.title), "Both"],
+      },
     ],
-    successNote: "While you wait, you can read more about our services and how an engagement runs.",
+    successNote: "We'll be in touch to arrange a site visit. While you wait, you can read more about our services.",
+    company: false,
+    phoneRequired: true,
+    location: { label: "Location", placeholder: "Area and city" },
   },
-  contact: { badge: consultancyContact.badge, ...consultancyContact.hero },
+  contact: { badge: fmContact.badge, ...fmContact.hero },
 };
 
-export const divisions = { marketing, consultancy } as const;
+export const divisions = { marketing, fm } as const;
 
 export const getDivision = (id: DivisionId) => divisions[id];
 
 /** The group a service belongs to. */
 export const groupOfIn = (d: Division, slug: string) => d.groups.find((g) => g.slugs.includes(slug))!;
 
+const isUnder = (pathname: string, base: string) => pathname === base || pathname.startsWith(`${base}/`);
+
 /** Which side a path belongs to (undefined on the home page, where visitors choose). */
 export const divisionFromPath = (pathname: string): DivisionId | undefined =>
-  pathname.startsWith(consultancyBase) ? "consultancy" : pathname.startsWith(marketingBase) ? "marketing" : undefined;
+  isUnder(pathname, fmBase) ? "fm" : isUnder(pathname, marketingBase) ? "marketing" : undefined;

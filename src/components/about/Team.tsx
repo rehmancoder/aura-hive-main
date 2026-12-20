@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef } from "react";
 import { gsap, useGsap } from "@/lib/motion";
 import { TiltCard } from "../motion/TiltCard";
@@ -7,7 +8,7 @@ import { TiltCard } from "../motion/TiltCard";
 type Team = {
   title: string;
   intro: string;
-  people: readonly { name: string; role: string; body: string }[];
+  people: readonly { name: string; role: string; body: string; photo?: string }[];
 };
 
 const initials = (name: string) =>
@@ -17,7 +18,7 @@ const initials = (name: string) =>
     .slice(0, 2)
     .join("");
 
-/** Leadership cards: a gold monogram, name, role and a short line on what each person leads. */
+/** Leadership cards: a round portrait (or a gold monogram), name, role and a short line on what each person leads. */
 export function Team({ team }: { team: Team }) {
   const root = useRef<HTMLElement>(null);
 
@@ -43,7 +44,10 @@ export function Team({ team }: { team: Team }) {
           <p className="max-w-sm text-base leading-relaxed text-wax/70 sm:text-lg">{team.intro}</p>
         </div>
 
-        <ul data-people className="mt-12 grid gap-4 [perspective:1400px] md:mt-20 md:grid-cols-3 lg:gap-5">
+        <ul
+          data-people
+          className={`mt-12 grid gap-4 [perspective:1400px] md:mt-20 lg:gap-5 ${team.people.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}
+        >
           {team.people.map((p, i) => (
             <li key={p.name} data-person>
               <TiltCard
@@ -52,7 +56,11 @@ export function Team({ team }: { team: Team }) {
                 }`}
                 innerClassName="flex h-full flex-col gap-10"
               >
-                {i < 2 ? (
+                {p.photo ? (
+                  <span className="relative block h-24 w-24 overflow-hidden rounded-full bg-[radial-gradient(120%_100%_at_50%_100%,#5a4527_0%,#2a2620_55%,#1f1f1f_100%)] ring-2 ring-honey/40 ring-offset-2 ring-offset-card">
+                    <Image src={p.photo} alt={`${p.name}, ${p.role}`} fill sizes="96px" className="object-cover object-top" />
+                  </span>
+                ) : i < 2 ? (
                   <span
                     aria-hidden
                     className="display flex h-20 w-20 items-center justify-center rounded-full border border-honey/40 bg-honey/[0.08] text-[1.9rem] text-honey"

@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { gsap, useGsap } from "@/lib/motion";
 import type { ServiceDetail } from "@/lib/site";
 
-/** How it works: three steps joined by a gold line that draws itself as you scroll. */
+/** How it works: three or four steps joined by a gold line that draws itself as you scroll. */
 export function Steps({
   steps,
   title = "How it works",
@@ -63,7 +63,7 @@ export function Steps({
             <span data-line-v className="block h-full origin-top rounded-full bg-honey" />
           </span>
 
-          <ol className="grid gap-12 md:grid-cols-3 md:gap-8">
+          <ol className={`grid gap-12 md:gap-8 ${steps.length === 4 ? "md:grid-cols-4" : "md:grid-cols-3"}`}>
             {steps.map((s, i) => (
               <li key={s.title} data-step className="relative pl-14 md:pl-0">
                 <span className="absolute left-0 top-0 flex h-[2.3rem] w-[2.3rem] items-center justify-center rounded-full border-2 border-honey bg-ink text-sm font-semibold text-honey md:relative">
