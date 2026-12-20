@@ -1,10 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { consultancyServices } from "@/lib/consultancy";
+import { fmServices } from "@/lib/fm";
 import { services } from "@/lib/site";
 
 const slugs = {
   marketing: new Set<string>(services.map((s) => s.slug)),
-  consultancy: new Set<string>(consultancyServices.map((s) => s.slug)),
+  fm: new Set<string>(fmServices.map((s) => s.slug)),
 };
 
 /**
@@ -15,11 +15,11 @@ const slugs = {
 export function proxy(request: NextRequest) {
   const [, side, , raw] = request.nextUrl.pathname.split("/");
   const slug = decodeURIComponent(raw ?? "");
-  const known = side === "consultancy" ? slugs.consultancy : slugs.marketing;
+  const known = side === "fm" ? slugs.fm : slugs.marketing;
   if (known.has(slug)) return NextResponse.next();
   return NextResponse.rewrite(new URL("/404", request.url), { status: 404 });
 }
 
 export const config = {
-  matcher: ["/marketing/services/:slug", "/consultancy/services/:slug"],
+  matcher: ["/marketing/services/:slug", "/fm/services/:slug"],
 };

@@ -2,7 +2,7 @@ import { BackgroundCanvas } from "@/components/three/BackgroundCanvas";
 import { ServicesHero } from "@/components/services/ServicesHero";
 import { ServiceGroup } from "@/components/services/ServiceGroup";
 import { Combos } from "@/components/services/Combos";
-import { Engagements } from "@/components/consultancy/Engagements";
+import { BookingOptions } from "@/components/fm/BookingOptions";
 import { Marquee } from "@/components/sections/Marquee";
 import { Faq } from "@/components/sections/Faq";
 import { FinalCta } from "@/components/sections/FinalCta";
@@ -10,7 +10,7 @@ import { breadcrumbLd } from "@/components/shared/Breadcrumb";
 import { getDivision, type DivisionId } from "@/lib/divisions";
 import { getServicesCopy } from "@/lib/pages";
 import { site, tools } from "@/lib/site";
-import { consultancyHome, consultancyServicesPage } from "@/lib/consultancy";
+import { fmHome, fmServicesPage } from "@/lib/fm";
 import { siteUrl } from "@/lib/env";
 import { ld, pageMetadata } from "./shared";
 
@@ -23,7 +23,7 @@ export function ServicesPage({ division }: { division: DivisionId }) {
   const d = getDivision(division);
   const copy = getServicesCopy(division);
   const url = `${siteUrl}${d.servicesPath}`;
-  const isConsultancy = division === "consultancy";
+  const isFm = division === "fm";
 
   // Structured data: the list of services (each linking to its own page), breadcrumb and FAQ answers.
   const jsonLd = {
@@ -71,22 +71,19 @@ export function ServicesPage({ division }: { division: DivisionId }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={ld(jsonLd)} />
-      <BackgroundCanvas scene={isConsultancy ? "consultancyServices" : "services"} />
+      <BackgroundCanvas scene={isFm ? "fmServices" : "services"} />
       <main id="main" className="relative z-10">
         <ServicesHero division={division} />
-        {isConsultancy ? (
-          <Marquee items={consultancyHome.standards.items.map((s) => s.code)} outline label="Standards we work to" />
+        {isFm ? (
+          <Marquee items={fmHome.marquee} outline label="What we look after" />
         ) : (
           <Marquee items={tools} outline label="Platforms we work with" />
         )}
         {d.groups.map((g, i) => (
           <ServiceGroup key={g.id} division={division} index={i} stage={i + 1} />
         ))}
-        {isConsultancy ? (
-          <>
-            <Combos division={division} stage={null} />
-            <Engagements title={consultancyServicesPage.engagement.title} intro={consultancyServicesPage.engagement.intro} />
-          </>
+        {isFm ? (
+          <BookingOptions title={fmServicesPage.booking.title} intro={fmServicesPage.booking.intro} stage={2} />
         ) : (
           <Combos division={division} />
         )}

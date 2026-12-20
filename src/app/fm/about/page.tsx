@@ -1,7 +1,7 @@
 import { AboutPage, aboutMetadata } from "@/components/pages/AboutPage";
 
-export const metadata = aboutMetadata("consultancy");
+export const metadata = aboutMetadata("fm");
 
-export default function ConsultancyAbout() {
-  return <AboutPage division="consultancy" />;
+export default function FmAbout() {
+  return <AboutPage division="fm" />;
 }

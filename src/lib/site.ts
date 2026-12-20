@@ -2,7 +2,7 @@
 // Replace the placeholder values (phone, WhatsApp) before going live.
 //
 // The site has two sides: Marketing Solutions (/marketing, copy in this file) and
-// Consultancy Solutions (/consultancy, copy in consultancy.ts). The home page (/) lets visitors choose.
+// FM Services (/fm, copy in fm.ts). The home page (/) lets visitors choose.
 
 import type { ShapeName } from "@/components/three/shapes";
 
@@ -10,9 +10,9 @@ export const site = {
   name: "Aura Hive",
   legalName: "Aura Hive Creative Solutions L.L.C",
   /** Title and description for the home page, where visitors choose a side. */
-  companyTitle: "Aura Hive Creative Solutions | Marketing and Consultancy Solutions",
+  companyTitle: "Aura Hive Creative Solutions | Marketing Solutions and FM Services",
   companyDescription:
-    "Aura Hive Creative Solutions L.L.C. Marketing Solutions: Google Ads, Meta Ads, social media, branding, AI video and CRM automation. Consultancy Solutions: facilities management, ISO and IMS, hospitality and wellness consultancy.",
+    "Aura Hive Creative Solutions L.L.C. Marketing Solutions: Google Ads, Meta Ads, social media, branding, AI video and CRM automation. FM Services: landscape care and maintenance, and residential property care.",
   tagline: "Online digital marketing agency",
   title: "Aura Hive | Digital Marketing Agency for Google Ads, Meta Ads & AI Growth",
   description:
@@ -543,8 +543,17 @@ export type ServiceDetail = {
   intro: string;
   /** Particle shape for the page's 3D hero (see components/three/shapes.ts). */
   shape: ShapeName;
-  steps: readonly [Step, Step, Step];
+  /** Three or four steps. */
+  steps: readonly Step[];
   faqs: readonly Qa[];
+  /** Booking options shown as chips in the hero, e.g. "One-off visit". */
+  waysToBook?: readonly string[];
+  /** One line under the booking options: what every booking includes. */
+  promise?: string;
+  /** Label of this page's quote buttons, instead of the side's usual button. */
+  quoteCta?: string;
+  /** Heading of the list of what's included (default "What's included"). */
+  includedTitle?: string;
 };
 
 export const serviceDetails: Record<(typeof services)[number]["slug"], ServiceDetail> = {

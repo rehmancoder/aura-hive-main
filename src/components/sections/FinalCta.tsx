@@ -15,10 +15,12 @@ type Props = {
   stage?: number;
   /** Where the button goes, e.g. a contact link that pre-selects a service. */
   href?: string;
+  /** Button label, if not the side's usual button. */
+  label?: string;
 };
 
 /** Closing call to action, used at the end of every page. The particle swarm re-forms the logo behind it. */
-export function FinalCta({ division, lines, body, stage = 5, href }: Props) {
+export function FinalCta({ division, lines, body, stage = 5, href, label }: Props) {
   const d = getDivision(division);
   const root = useRef<HTMLElement>(null);
 
@@ -57,9 +59,9 @@ export function FinalCta({ division, lines, body, stage = 5, href }: Props) {
           <MagneticLink
             href={href ?? d.contactHref()}
             strength={0.45}
-            className="inline-flex h-32 w-32 items-center justify-center rounded-full bg-honey text-center text-base font-semibold text-ink transition-colors hover:bg-wax sm:h-36 sm:w-36 md:h-44 md:w-44 md:text-lg"
+            className="inline-flex h-32 w-32 items-center justify-center rounded-full bg-honey px-5 text-center text-base font-semibold leading-tight text-ink transition-colors hover:bg-wax sm:h-36 sm:w-36 md:h-44 md:w-44 md:text-lg"
           >
-            {d.cta}
+            {label ?? d.cta}
           </MagneticLink>
           <p className="text-[15px] text-wax/65 sm:text-base">
             or email <span className="select-all text-wax">{site.email}</span>

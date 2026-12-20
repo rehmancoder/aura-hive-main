@@ -3,36 +3,37 @@
 Website for Aura Hive Creative Solutions L.L.C. The home page lets visitors choose one of two sides:
 
 - **Marketing Solutions** (`/marketing`): online digital marketing agency. Google Ads, Meta Ads, advertising, social media management, brand building, digital marketing, AI video creation, CRM AI automation and CRM management.
-- **Consultancy Solutions** (`/consultancy`): independent facilities management consultancy. FM operating model, scope, SLA and KPI design, tendering, mobilisation, monitoring and audit, HSE and fire safety, energy, asset management, ISO and IMS readiness, hospitality guest satisfaction, and wellness.
+- **FM Services** (`/fm`): the two licensed activities only. Landscape Care and Maintenance (activity 8130) and Residential Property Care (activity 8130.96). Other services are listed as "coming soon" on `/fm/upcoming-services`, with no pages of their own and no place in the enquiry form.
 
 Built with Next.js 16 (App Router), React 19, Tailwind CSS 4, three.js (React Three Fiber), GSAP ScrollTrigger and Lenis smooth scroll. Ready to deploy on Vercel.
 
 ## Pages
 
-| Page | Marketing | Consultancy |
+| Page | Marketing | FM Services |
 |---|---|---|
 | Choose a side | `/` | `/` |
-| Home | `/marketing` | `/consultancy` |
-| About us | `/marketing/about` | `/consultancy/about` |
-| Services | `/marketing/services` | `/consultancy/services` |
-| Service pages | `/marketing/services/[slug]` (9) | `/consultancy/services/[slug]` (11) |
-| How we work | `/marketing#process` | `/consultancy#process` |
-| Contact us | `/marketing/contact` | `/consultancy/contact` |
+| Home | `/marketing` | `/fm` |
+| About us | `/marketing/about` | `/fm/about` |
+| Services | `/marketing/services` | `/fm/services` |
+| Service pages | `/marketing/services/[slug]` (9) | `/fm/services/landscape-care`, `/fm/services/property-care` |
+| Upcoming services | | `/fm/upcoming-services` (not indexed by search engines) |
+| How we work | `/marketing#process` | `/fm#process` |
+| Contact us | `/marketing/contact` | `/fm/contact` |
 
-The old addresses (`/about`, `/services`, `/services/[slug]`, `/contact`) permanently redirect to their `/marketing/...` versions (`next.config.ts`), so existing links and search results keep working.
+The old addresses (`/about`, `/services`, `/services/[slug]`, `/contact`) permanently redirect to their `/marketing/...` versions (`next.config.ts`), so existing links and search results keep working. Every old `/consultancy/...` address sends a 301 to its `/fm/...` page; removed consultancy service pages go to `/fm/services`.
 
 Any address that doesn't exist shows a branded "page not found" screen (`src/app/not-found.tsx`) with a real 404 status. For service pages, `src/proxy.ts` checks the slug against each side's service list, so a new service page works as soon as it's added there.
 
 ### Buttons and the contact forms
 
-Each side has its own contact form with its own services dropdown. Every main button opens that side's form (`/marketing/contact#contact-form` or `/consultancy/contact#contact-form`). Some buttons also fill in the form:
+Each side has its own contact form with its own services dropdown. Every main button opens that side's form (`/marketing/contact#contact-form` or `/fm/contact#contact-form`). Some buttons also fill in the form:
 
 - Service pages link to `?service=<slug>`, which pre-selects that service.
 - "Popular starting points" link to `?plan=<id>`, which writes the chosen combination into the message.
 
-The consultancy form also asks for the sector and engagement model. Enquiry emails say which side they came from.
+The FM Services form is a quote request: name, email, phone (required), location (required), property type (villa, apartment, community, other), service (landscape care, property care or both) and a message. Enquiry emails say which side they came from.
 
-Use `getDivision("consultancy").contactHref({ service: "monitoring-and-audit" })` from `src/lib/divisions.ts` to build these links in new pages.
+Use `getDivision("fm").contactHref({ service: "landscape-care" })` from `src/lib/divisions.ts` to build these links in new pages.
 
 ## Deploy to Vercel
 
@@ -68,17 +69,17 @@ One fixed WebGL canvas sits behind each page (`src/components/three/Experience.t
 
 - Choose a side (`/`): the solid gold logo between the two doors.
 - Marketing home: logo bars over a hexagon floor → hive sphere → signal wave → growth columns → dust → logo.
-- Consultancy home: a skyline of towers → hive sphere → signal wave → KPI dial → dust → logo.
-- Services pages: one shape per service group (marketing: target, play button, network; consultancy: dial, magnifier, plan-do-check-act cycle, star).
-- Service pages: each has its own hero shape, set by `shape` in the service details (consultancy adds tower, gauge, shield, leaf, gear, pdca and star).
+- FM Services home: a skyline of towers → leaf → hive sphere → signal wave → dust → logo.
+- Services pages: one shape per service group (marketing: target, play button, network; FM Services: leaf, tower, then the logo).
+- Service pages: each has its own hero shape, set by `shape` in the service details (FM Services uses leaf and tower).
 - About: halo → honeycomb → logo bars → globe → logo. Contact: chat bubble → dust → logo.
 
 Rendering pauses for visitors who prefer reduced motion, and all text is server-rendered for SEO.
 
 ## Navigation
 
-- The header follows the address: on `/` it shows only the logo; on each side it shows that side's menu, a Marketing / Consultancy switch (large screens, the mobile menu and the footer) and that side's main button.
-- Desktop: Services opens a mega menu (three columns for Marketing, four for Consultancy).
+- The header follows the address: on `/` it shows only the logo; on each side it shows that side's menu, a Marketing / FM Services switch (large screens, the mobile menu and the footer) and that side's main button.
+- Desktop: Services opens a mega menu (three columns for Marketing, one for FM Services).
 - Tablet and phone: the menu button opens a full-screen menu with the side switch and a Services accordion.
 
 ## Contact form
@@ -90,12 +91,12 @@ To show a WhatsApp button on the contact pages, set `whatsapp` in `src/lib/site.
 ## Editing content
 
 - `src/lib/site.ts`: company details (name, legal name, email, socials) and all Marketing Solutions copy.
-- `src/lib/consultancy.ts`: all Consultancy Solutions copy (services, groups, industries, KPIs, standards, engagement models, team, FAQs).
+- `src/lib/fm.ts`: all FM Services copy (the two services, ways to book, how it works, why Aura Hive, upcoming services, team, FAQs, licence line). Set `serviceAreas` there to add the "What areas do you serve?" answer.
 - `src/lib/divisions.ts`: what each side's header, footer, buttons and contact form use.
 
 Replace the placeholder email and social links before launch.
 
-`public/images/*.webp` and `public/images/consultancy/*.webp` are original 3D renders. Replace them with photos using the same file names if you prefer.
+`public/images/*.webp` and `public/images/consultancy/*.webp` (used by FM Services) are original 3D renders. Replace them with photos using the same file names if you prefer.
 
 ## Structure
 
@@ -103,11 +104,11 @@ Replace the placeholder email and social links before launch.
 src/
   app/            root layout (header, smooth scroll), / (choose a side), not-found, robots, sitemap, manifest, icons, OG image, actions.ts
     marketing/    layout (footer), home, about/, services/, services/[slug]/, contact/
-    consultancy/  layout (footer), home, about/, services/, services/[slug]/, contact/
+    fm/           layout (footer), home, about/, services/, services/[slug]/, contact/, upcoming-services/
   components/
     pages/        About, Services, Service and Contact page templates shared by both sides
     gateway/      Doors (the two choices on /)
-    consultancy/  ConsultancyHero, ScopeColumns, Kpis, Standards, Reporting, Engagements
+    fm/           FmHome, FmMotion, BookingOptions, UpcomingServicesPage
     three/        3D background (Experience.tsx, scenes.ts, shapes.ts)
     sections/     home sections (Hero, HiveSection, ServicesScroller, Industries, Showcase, Process, Faq, FinalCta…)
     about/        AboutHero, NameStory, Mission, Values, OnlineModel, Team, ServicesOverview
@@ -118,7 +119,7 @@ src/
     motion/       SmoothScroll, Cursor, Magnetic, TiltCard
     Header, Footer, Preloader, Logo
   lib/
-    site.ts, consultancy.ts, divisions.ts, pages.ts   content
+    site.ts, fm.ts, divisions.ts, pages.ts   content
     env.ts        site URL and production detection (server only)
     motion.ts     GSAP setup
     scroll.ts     smooth-scroll control
@@ -127,6 +128,6 @@ src/
 
 ## SEO
 
-- Each side has its own titles and descriptions: digital marketing keywords on `/marketing`, facilities management, ISO and hospitality consultancy keywords on `/consultancy`.
-- Structured data: `Organization` (legal name, with both sides as sub-organisations) and `WebSite` on `/`; `OnlineBusiness` (Marketing) and `ProfessionalService` (Consultancy) with their service catalogues; `Service`, `CollectionPage`, `AboutPage`, `ContactPage`, `BreadcrumbList` and `FAQPage` on the inner pages.
+- Each side has its own titles and descriptions: digital marketing keywords on `/marketing`, landscape care and residential property care on `/fm`.
+- Structured data: `Organization` (legal name, with both sides as sub-organisations) and `WebSite` on `/`; `OnlineBusiness` (Marketing) and `ProfessionalService` (FM Services) with their service catalogues; `Service`, `CollectionPage`, `AboutPage`, `ContactPage`, `BreadcrumbList` and `FAQPage` on the inner pages.
 - One H1 per page, logical headings, descriptive alt text, internal links to every service page, sitemap and robots.txt.

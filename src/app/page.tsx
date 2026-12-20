@@ -45,7 +45,7 @@ const jsonLd = {
   ],
 };
 
-/** Home page: visitors choose Marketing Solutions or Consultancy Solutions. Just the two doors, no footer. */
+/** Home page: visitors choose Marketing Solutions or FM Services. Just the two doors, no footer. */
 export default function Home() {
   return (
     <>

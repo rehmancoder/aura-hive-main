@@ -25,6 +25,15 @@ const nextConfig: NextConfig = {
       { source: "/services", destination: "/marketing/services", permanent: true },
       { source: "/services/:slug", destination: "/marketing/services/:slug", permanent: true },
       { source: "/contact", destination: "/marketing/contact", permanent: true },
+
+      // The FM Consultancy side became FM Services (/fm). Its two open services moved to new addresses;
+      // every other old consultancy page goes to the services page. 301, as the client's brief asks.
+      { source: "/consultancy", destination: "/fm", statusCode: 301 },
+      { source: "/consultancy/about", destination: "/fm/about", statusCode: 301 },
+      { source: "/consultancy/contact", destination: "/fm/contact", statusCode: 301 },
+      { source: "/consultancy/services/landscape-care-and-maintenance", destination: "/fm/services/landscape-care", statusCode: 301 },
+      { source: "/consultancy/services/residential-property-care", destination: "/fm/services/property-care", statusCode: 301 },
+      { source: "/consultancy/:path*", destination: "/fm/services", statusCode: 301 },
     ];
   },
   async headers() {

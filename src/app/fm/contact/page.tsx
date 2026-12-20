@@ -1,7 +1,7 @@
 import { ContactPage, contactMetadata } from "@/components/pages/ContactPage";
 
-export const metadata = contactMetadata("consultancy");
+export const metadata = contactMetadata("fm");
 
-export default function ConsultancyContact() {
-  return <ContactPage division="consultancy" />;
+export default function FmContact() {
+  return <ContactPage division="fm" />;
 }

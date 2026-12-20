@@ -43,7 +43,7 @@ export function Cursor() {
       <div
         ref={ring}
         aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-[60] h-9 w-9 rounded-full border border-honey/80 opacity-0 mix-blend-difference"
+        className="cursor-ring pointer-events-none fixed left-0 top-0 z-[60] h-9 w-9 rounded-full border border-honey/80 opacity-0 mix-blend-difference"
       />
       <div
         ref={dot}

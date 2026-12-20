@@ -1,13 +1,13 @@
 import { ServicePage, serviceMetadata, serviceParams, type ServicePageProps } from "@/components/pages/ServicePage";
 
 export function generateStaticParams() {
-  return serviceParams("consultancy");
+  return serviceParams("fm");
 }
 
 export function generateMetadata(props: ServicePageProps) {
-  return serviceMetadata("consultancy", props);
+  return serviceMetadata("fm", props);
 }
 
-export default function ConsultancyService({ params }: ServicePageProps) {
-  return <ServicePage division="consultancy" params={params} />;
+export default function FmService({ params }: ServicePageProps) {
+  return <ServicePage division="fm" params={params} />;
 }

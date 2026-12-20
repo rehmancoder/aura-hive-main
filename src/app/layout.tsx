@@ -6,6 +6,9 @@ import { Header } from "@/components/Header";
 import { Preloader } from "@/components/Preloader";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { Cursor } from "@/components/motion/Cursor";
+import { ThemeSync } from "@/components/motion/ThemeSync";
+import { SideTransition } from "@/components/motion/SideTransition";
+import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
 // Outfit (variable, 100–900) for all text. next/font downloads it at build time and serves it
@@ -59,20 +62,24 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#000000",
-  colorScheme: "dark",
+  colorScheme: "dark light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${outfit.variable} antialiased`}>
+    // data-theme is set by the inline script before the first paint (white on FM Services pages), so
+    // the server's default and the browser's DOM differ on purpose.
+    <html lang="en" data-theme="dark" className={`${outfit.variable} antialiased`} suppressHydrationWarning>
       <body className="min-h-dvh">
-        {/* Shared by every page. The header follows the address: Marketing, Consultancy, or the home page chooser.
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <ThemeSync />
+        {/* Shared by every page. The header follows the address: Marketing, FM Services, or the home page chooser.
             Each side's layout adds its own footer. */}
         <Preloader />
         <SmoothScroll />
         <Cursor />
         <Header />
-        {children}
+        <SideTransition>{children}</SideTransition>
       </body>
     </html>
   );
