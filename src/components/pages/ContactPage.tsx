@@ -1,4 +1,5 @@
 import { BackgroundCanvas } from "@/components/three/BackgroundCanvas";
+import { FmContactPage } from "@/components/fm/FmContactPage";
 import { ContactHero } from "@/components/contact/ContactHero";
 import { LookAround } from "@/components/contact/LookAround";
 import { Steps } from "@/components/service/Steps";
@@ -53,6 +54,16 @@ export function ContactPage({ division }: { division: DivisionId }) {
       },
     ],
   };
+
+  // FM Services has its own layout, in the style of the FM home page.
+  if (division === "fm") {
+    return (
+      <>
+        <script type="application/ld+json" dangerouslySetInnerHTML={ld(jsonLd)} />
+        <FmContactPage />
+      </>
+    );
+  }
 
   return (
     <>

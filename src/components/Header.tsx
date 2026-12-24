@@ -34,7 +34,7 @@ export function Header() {
       const y = window.scrollY;
       setScrolled(y > 40);
       const photo = document.querySelector("[data-photo-hero]");
-      setOverPhoto(!photo || photo.getBoundingClientRect().bottom > 80);
+      setOverPhoto(!!photo && photo.getBoundingClientRect().bottom > 80);
       if (y < 320) {
         setHidden(false);
         anchor.current = y;
@@ -46,9 +46,14 @@ export function Header() {
       anchor.current = y;
     };
     onScroll();
+    // After moving to another page, check again once it has painted: it may or may not open on a photo.
+    const frame = requestAnimationFrame(onScroll);
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [pathname]);
 
   const closeMenu = useCallback((returnFocus = false) => {
     setMenuOpen(false);
@@ -75,8 +80,8 @@ export function Header() {
 
   const showBar = !hidden || menuOpen;
   const menuIsOpen = menuOpen && !!d;
-  // The FM home page opens on a full-width photo: use the light-on-dark colours while the bar is over it.
-  const onPhoto = d?.id === "fm" && pathname === d.base && overPhoto && !menuIsOpen;
+  // FM pages open on a full-width photo: use the light-on-dark colours while the bar is over it.
+  const onPhoto = d?.id === "fm" && overPhoto && !menuIsOpen;
 
   // The home page (/) has no header: the logo sits in the page itself, above the two doors.
   if (!d) return null;

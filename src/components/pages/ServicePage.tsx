@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { BackgroundCanvas } from "@/components/three/BackgroundCanvas";
+import { FmServicePage } from "@/components/fm/FmServicePage";
 import { ServiceHero } from "@/components/service/ServiceHero";
 import { Included } from "@/components/service/Included";
 import { Steps } from "@/components/service/Steps";
@@ -10,6 +11,7 @@ import { Faq } from "@/components/sections/Faq";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { breadcrumbLd } from "@/components/shared/Breadcrumb";
 import { getDivision, type DivisionId } from "@/lib/divisions";
+import type { FmSlug } from "@/lib/fm";
 import { site } from "@/lib/site";
 import { siteUrl } from "@/lib/env";
 import { ld, pageMetadata } from "./shared";
@@ -87,6 +89,15 @@ async function ServiceContent({ division, params }: ServicePageProps & { divisio
     ],
   };
 
+  // FM Services has its own layout, in the style of the FM home page.
+  if (division === "fm") {
+    return (
+      <>
+        <script type="application/ld+json" dangerouslySetInnerHTML={ld(jsonLd)} />
+        <FmServicePage slug={slug as FmSlug} />
+      </>
+    );
+  }
 
   return (
     <>
@@ -106,11 +117,7 @@ async function ServiceContent({ division, params }: ServicePageProps & { divisio
         <FinalCta
           division={division}
           lines={["Let's talk", `${service.title}.`]}
-          body={
-            division === "fm"
-              ? "Tell us about your property and what you need. We'll arrange a site visit, agree the scope and send you a clear written quote and schedule."
-              : `Tell us about your business and your goals. We'll send a short ${service.title} plan with a clear proposal.`
-          }
+          body={`Tell us about your business and your goals. We'll send a short ${service.title} plan with a clear proposal.`}
           stage={4}
           href={d.contactHref({ service: service.slug })}
           label={detail.quoteCta}

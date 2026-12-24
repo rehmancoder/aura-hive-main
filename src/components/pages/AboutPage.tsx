@@ -1,4 +1,5 @@
 import { BackgroundCanvas } from "@/components/three/BackgroundCanvas";
+import { FmAboutPage } from "@/components/fm/FmAboutPage";
 import { AboutHero } from "@/components/about/AboutHero";
 import { NameStory } from "@/components/about/NameStory";
 import { Mission } from "@/components/about/Mission";
@@ -42,6 +43,16 @@ export function AboutPage({ division }: { division: DivisionId }) {
       { "@id": `${url}#breadcrumb`, ...breadcrumbLd(siteUrl, division, [{ name: "About us", path: d.aboutPath }]) },
     ],
   };
+
+  // FM Services has its own layout, in the style of the FM home page.
+  if (division === "fm") {
+    return (
+      <>
+        <script type="application/ld+json" dangerouslySetInnerHTML={ld(jsonLd)} />
+        <FmAboutPage />
+      </>
+    );
+  }
 
   return (
     <>
