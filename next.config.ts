@@ -12,6 +12,10 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // Stamped once per build, so the sitemap's "last modified" date is the date of the latest deploy.
+  env: {
+    BUILD_DATE: new Date().toISOString(),
+  },
   experimental: {
     agentUpgrade: "security",
   },

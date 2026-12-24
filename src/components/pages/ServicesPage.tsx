@@ -2,7 +2,7 @@ import { BackgroundCanvas } from "@/components/three/BackgroundCanvas";
 import { ServicesHero } from "@/components/services/ServicesHero";
 import { ServiceGroup } from "@/components/services/ServiceGroup";
 import { Combos } from "@/components/services/Combos";
-import { BookingOptions } from "@/components/fm/BookingOptions";
+import { FmServicesPage } from "@/components/fm/FmServicesPage";
 import { Marquee } from "@/components/sections/Marquee";
 import { Faq } from "@/components/sections/Faq";
 import { FinalCta } from "@/components/sections/FinalCta";
@@ -10,7 +10,6 @@ import { breadcrumbLd } from "@/components/shared/Breadcrumb";
 import { getDivision, type DivisionId } from "@/lib/divisions";
 import { getServicesCopy } from "@/lib/pages";
 import { site, tools } from "@/lib/site";
-import { fmHome, fmServicesPage } from "@/lib/fm";
 import { siteUrl } from "@/lib/env";
 import { ld, pageMetadata } from "./shared";
 
@@ -23,7 +22,6 @@ export function ServicesPage({ division }: { division: DivisionId }) {
   const d = getDivision(division);
   const copy = getServicesCopy(division);
   const url = `${siteUrl}${d.servicesPath}`;
-  const isFm = division === "fm";
 
   // Structured data: the list of services (each linking to its own page), breadcrumb and FAQ answers.
   const jsonLd = {
@@ -68,25 +66,27 @@ export function ServicesPage({ division }: { division: DivisionId }) {
     ],
   };
 
+  // FM Services has its own layout, in the style of the FM home page.
+  if (division === "fm") {
+    return (
+      <>
+        <script type="application/ld+json" dangerouslySetInnerHTML={ld(jsonLd)} />
+        <FmServicesPage />
+      </>
+    );
+  }
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={ld(jsonLd)} />
-      <BackgroundCanvas scene={isFm ? "fmServices" : "services"} />
+      <BackgroundCanvas scene="services" />
       <main id="main" className="relative z-10">
         <ServicesHero division={division} />
-        {isFm ? (
-          <Marquee items={fmHome.marquee} outline label="What we look after" />
-        ) : (
-          <Marquee items={tools} outline label="Platforms we work with" />
-        )}
+        <Marquee items={tools} outline label="Platforms we work with" />
         {d.groups.map((g, i) => (
           <ServiceGroup key={g.id} division={division} index={i} stage={i + 1} />
         ))}
-        {isFm ? (
-          <BookingOptions title={fmServicesPage.booking.title} intro={fmServicesPage.booking.intro} stage={2} />
-        ) : (
-          <Combos division={division} />
-        )}
+        <Combos division={division} />
         <Faq
           division={division}
           items={copy.faqs}

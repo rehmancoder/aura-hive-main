@@ -2,7 +2,8 @@ import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/env";
 import { divisions } from "@/lib/divisions";
 
-const updated = new Date("2026-11-21");
+// The date of the latest deploy (set in next.config.ts), so it updates itself on every release.
+const updated = new Date(process.env.BUILD_DATE ?? Date.now());
 
 // Every page on both sides of the site, so Google can find them.
 export default function sitemap(): MetadataRoute.Sitemap {

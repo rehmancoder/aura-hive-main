@@ -151,52 +151,6 @@ export const scenes = {
     pulse: [0, 0],
   },
 
-  /** FM Services services page: a leaf, a home (tower) beside the services, dust, then the logo. */
-  fmServices: {
-    // Six slots are always filled; only the first `stages` are used.
-    shapes: ["leaf", "tower", "dust", "logo", "logo", "logo"],
-    stages: 4,
-    heroBars: false,
-    desktop: [
-      { x: 3.2, y: 0, z: 0, s: 0.95 },
-      { x: -4.1, y: -2.1, z: -1, s: 0.62 },
-      { x: 0, y: 0, z: 0, s: 1 },
-      { x: 2.9, y: 0.1, z: 0, s: 0.92 },
-    ],
-    mobile: [
-      { x: 0, y: 1.2, z: 0, s: 0.72 },
-      { x: 0, y: 0.8, z: -2, s: 0.7 },
-      { x: 0, y: 0, z: 0, s: 1 },
-      { x: 0, y: 1.2, z: 0, s: 0.75 },
-    ],
-    opacity: { desktop: [1, 0.65, 0.55, 1], mobile: [0.85, 0.35, 0.3, 0.6] },
-    glow: [0.7, 0.1, 0, 1],
-    spin: [0.2, 0, 0, 0],
-    wave: [0, 0, 0, 0],
-    pulse: [0, 0, 0, 0],
-  },
-
-  /** FM upcoming services: the hive sphere, dust, then the logo. */
-  fmUpcoming: {
-    shapes: ["hiveSphere", "dust", "logo", "logo", "logo", "logo"],
-    stages: 3,
-    heroBars: false,
-    desktop: [
-      { x: 3.4, y: 0, z: 0, s: 0.9 },
-      { x: 0, y: 0, z: -1, s: 1 },
-      { x: 2.9, y: 0.1, z: 0, s: 0.92 },
-    ],
-    mobile: [
-      { x: 0, y: 1.1, z: 0, s: 0.72 },
-      { x: 0, y: 0, z: -1, s: 1 },
-      { x: 0, y: 1.2, z: 0, s: 0.75 },
-    ],
-    opacity: { desktop: [0.9, 0.5, 1], mobile: [0.6, 0.3, 0.6] },
-    glow: [0.4, 0, 1],
-    spin: [1, 0, 0],
-    wave: [0, 0, 0],
-    pulse: [0, 0, 0],
-  },
 } satisfies Record<string, SceneConfig>;
 
 export type SceneName = keyof typeof scenes;
