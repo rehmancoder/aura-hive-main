@@ -23,9 +23,16 @@ const jsonLd = {
       legalName: site.legalName,
       description: site.companyDescription,
       url: siteUrl,
-      logo: `${siteUrl}/icon.svg`,
+      logo: { "@type": "ImageObject", url: `${siteUrl}/icon-512.png`, width: 512, height: 512 },
       image: `${siteUrl}/opengraph-image.png`,
       email: site.email,
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer service",
+        email: site.email,
+        availableLanguage: ["English"],
+        areaServed: site.areaServed,
+      },
       areaServed: site.areaServed,
       sameAs: Object.values(site.socials),
       subOrganization: Object.values(divisions).map((d) => ({

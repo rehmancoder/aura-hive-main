@@ -18,6 +18,9 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     agentUpgrade: "security",
+    // The Tailwind stylesheet is small (about 16 KB), so it goes inside the HTML: no render-blocking CSS request
+    // before the first paint.
+    inlineCss: true,
   },
   images: {
     formats: ["image/avif", "image/webp"],

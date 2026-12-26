@@ -77,8 +77,6 @@ export type Division = {
   reachNote: string;
   /** "nine" — used in "See all nine services". */
   countWord: string;
-  /** Added to every service page's meta description. */
-  seoSuffix: string;
   /** Structured-data id of this side of the business. */
   orgId: string;
   faqs: readonly { q: string; a: string }[];
@@ -135,7 +133,6 @@ export const marketing: Division = {
   menuNote: "Not sure what you need? Tell us your goals and we'll recommend a plan.",
   reachNote: "100% online. Email us at",
   countWord: "nine",
-  seoSuffix: "Aura Hive is an online digital marketing agency.",
   orgId: `${marketingBase}#business`,
   faqs: marketingFaqs,
   finalCta: {
@@ -194,7 +191,6 @@ export const fm: Division = {
   menuNote: "Not sure what you need? Tell us about your property and we'll arrange a site visit.",
   reachNote: "We visit before we quote. Email us at",
   countWord: "our",
-  seoSuffix: "Aura Hive provides landscape care and maintenance and residential property care.",
   orgId: `${fmBase}#business`,
   faqs: fmFaqs,
   finalCta: { lines: fmHome.cta.lines, body: fmHome.cta.body },

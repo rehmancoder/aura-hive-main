@@ -4,6 +4,9 @@ import { SocialIcons } from "./shared/SocialIcons";
 import { site } from "@/lib/site";
 import { divisions, getDivision, type DivisionId } from "@/lib/divisions";
 
+// The year of the latest deploy (set in next.config.ts), so the copyright line moves on by itself.
+const year = new Date(process.env.BUILD_DATE ?? Date.now()).getFullYear();
+
 /** Site footer. With a division it lists that side's services; on the home page it lists both sides. */
 export function Footer({ division }: { division?: DivisionId }) {
   const d = division ? getDivision(division) : null;
@@ -13,11 +16,11 @@ export function Footer({ division }: { division?: DivisionId }) {
     <footer className="relative z-10 overflow-hidden border-t border-wax/10 bg-ink pt-16 text-wax/70 md:pt-20">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-[1.5fr_1.3fr_1fr_1fr] lg:gap-10">
         <div>
-          <Link href={d ? d.base : "/"} className="flex w-fit items-center gap-3" aria-label={`${site.name} home`}>
+          <Link href={d ? d.base : "/"} className="flex w-fit items-center gap-3">
             <LogoMark className="h-8 w-auto text-honey" />
             <span className="flex flex-col leading-none">
               <span className="text-xl font-semibold text-wax">{site.name}</span>
-              <span className="mt-1 text-[13px] font-medium uppercase leading-none tracking-[0.1em] text-honey/80">
+              <span className="mt-1 text-[13px] font-medium uppercase leading-none tracking-[0.1em] text-honey">
                 {d ? d.name : "Creative Solutions"}
               </span>
             </span>
@@ -105,7 +108,7 @@ export function Footer({ division }: { division?: DivisionId }) {
             className="mt-5 gap-2.5"
             linkClassName="flex h-10 w-10 items-center justify-center rounded-full border border-wax/15 text-wax/80 transition-colors hover:border-honey hover:text-honey"
           />
-          {d ? <p className="mt-6 max-w-[16rem] text-sm leading-relaxed text-wax/55">{d.footer.note}</p> : null}
+          {d ? <p className="mt-6 max-w-[16rem] text-sm leading-relaxed text-wax/65">{d.footer.note}</p> : null}
         </div>
       </div>
 
@@ -119,12 +122,12 @@ export function Footer({ division }: { division?: DivisionId }) {
           Aura Hive
         </p>
       )}
-      <div className={`mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-[13px] text-wax/45 sm:flex-row sm:justify-between sm:px-8 ${d?.id === "fm" ? "mt-10 md:mt-14" : ""}`}>
-        <span>© 2026 {site.legalName}. All rights reserved.</span>
+      <div className={`mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-[13px] text-wax/65 sm:flex-row sm:justify-between sm:px-8 ${d?.id === "fm" ? "mt-10 md:mt-14" : ""}`}>
+        <span>© {year} {site.legalName}. All rights reserved.</span>
         <span>{d ? d.footer.tagline : "Marketing Solutions and FM Services"}</span>
       </div>
       {d?.footer.licence ? (
-        <p className="mx-auto max-w-7xl border-t border-wax/10 px-5 py-5 text-[13px] leading-relaxed text-wax/55 sm:px-8">{d.footer.licence}</p>
+        <p className="mx-auto max-w-7xl border-t border-wax/10 px-5 py-5 text-[13px] leading-relaxed text-wax/65 sm:px-8">{d.footer.licence}</p>
       ) : null}
     </footer>
   );
