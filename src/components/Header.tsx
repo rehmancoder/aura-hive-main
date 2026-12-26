@@ -105,12 +105,11 @@ export function Header() {
               href={d ? d.base : "/"}
               onClick={() => closeMenu()}
               className="flex shrink-0 items-center gap-2.5 text-honey"
-              aria-label={d ? `${site.name} ${d.name} home` : `${site.name} home`}
             >
               <LogoMark className="h-7 w-auto" />
               <span className="flex flex-col leading-none">
                 <span className="text-lg font-semibold tracking-tight text-wax">{site.name}</span>
-                <span className="mt-1 text-[13px] font-medium uppercase leading-none tracking-[0.1em] text-honey/80">
+                <span className="mt-1 text-[13px] font-medium uppercase leading-none tracking-[0.1em] text-honey">
                   {d ? d.name : "Creative Solutions"}
                 </span>
               </span>

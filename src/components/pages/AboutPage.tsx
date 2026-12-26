@@ -41,6 +41,17 @@ export function AboutPage({ division }: { division: DivisionId }) {
         breadcrumb: { "@id": `${url}#breadcrumb` },
       },
       { "@id": `${url}#breadcrumb`, ...breadcrumbLd(siteUrl, division, [{ name: "About us", path: d.aboutPath }]) },
+      // The people who run the company, as shown in the page's leadership section.
+      ...("team" in about
+        ? about.team.people.map((p) => ({
+            "@type": "Person",
+            name: p.name,
+            jobTitle: p.role,
+            description: p.body,
+            image: `${siteUrl}${p.photo}`,
+            worksFor: { "@id": `${siteUrl}/#organization` },
+          }))
+        : []),
     ],
   };
 

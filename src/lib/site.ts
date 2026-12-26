@@ -10,13 +10,13 @@ export const site = {
   name: "Aura Hive",
   legalName: "Aura Hive Creative Solutions L.L.C",
   /** Title and description for the home page, where visitors choose a side. */
-  companyTitle: "Aura Hive Creative Solutions | Marketing Solutions and FM Services",
+  companyTitle: "Aura Hive Creative Solutions | Marketing and FM Services",
   companyDescription:
-    "Aura Hive Creative Solutions L.L.C. Marketing Solutions: Google Ads, Meta Ads, social media, branding, AI video and CRM automation. FM Services: landscape care and maintenance, and residential property care.",
+    "Aura Hive Creative Solutions L.L.C.: digital marketing (Google Ads, Meta Ads, social media, AI video, CRM) and FM services for landscape and property care.",
   tagline: "Online digital marketing agency",
-  title: "Aura Hive | Digital Marketing Agency for Google Ads, Meta Ads & AI Growth",
+  title: "Digital Marketing Agency for Google & Meta Ads | Aura Hive",
   description:
-    "Aura Hive is an online digital marketing agency. We run Google Ads and Meta Ads, manage social media, build brands, create AI videos and automate your CRM to help your business grow.",
+    "Aura Hive is an online digital marketing agency. We run Google Ads and Meta Ads, manage social media, build brands, create AI videos and automate CRM.",
   keywords: [
     "digital marketing agency",
     "online marketing agency",
@@ -379,9 +379,9 @@ export const faqs = [
 /* ------------------------------------------------------------------ */
 
 export const about = {
-  title: "About Us",
+  title: "About Aura Hive, an Online Marketing Agency",
   description:
-    "Meet Aura Hive, an online digital marketing agency that brings strategists, creatives and AI tools together to grow brands through ads, social media, AI video and CRM automation.",
+    "Meet Aura Hive, an online digital marketing agency where strategists, creatives and AI tools grow brands with ads, social media, AI video and CRM.",
   hero: {
     headline: ["We", "build", "the", "aura", "around", "your", "brand."],
     highlight: "aura",
@@ -469,9 +469,9 @@ export const about = {
 /* ------------------------------------------------------------------ */
 
 export const servicesPage = {
-  title: "Digital Marketing Services",
+  title: "Marketing Services: Ads, Social Media and CRM",
   description:
-    "Explore Aura Hive's digital marketing services: Google Ads, Meta Ads, advertising, social media management, brand building, AI video creation, CRM AI automation and CRM management.",
+    "Aura Hive's digital marketing services: Google Ads, Meta Ads, social media management, brand building, AI video, CRM AI automation and CRM management.",
   hero: {
     headline: ["Nine", "services.", "One", "growth", "plan."],
     body: "Pick one service or bring several together. Every service shares the same data and the same team, so your ads, content and CRM all push in the same direction.",
@@ -538,6 +538,8 @@ type Qa = { q: string; a: string };
 export type ServiceDetail = {
   /** Page title shown in Google results and browser tabs (the site name is added automatically). */
   seoTitle: string;
+  /** Search result description, 155 characters at most. */
+  seoDescription: string;
   /** Big headline under the service name in the hero. */
   headline: string;
   intro: string;
@@ -559,6 +561,8 @@ export type ServiceDetail = {
 export const serviceDetails: Record<(typeof services)[number]["slug"], ServiceDetail> = {
   advertising: {
     seoTitle: "Online Advertising Services",
+    seoDescription:
+      "Paid ads across Google, Meta, TikTok and Snapchat, run as one budget and moved to whichever platform brings you customers at the lowest cost.",
     headline: "Ads that reach the right people, wherever they scroll.",
     intro:
       "We plan and run paid campaigns across Google, Meta, TikTok and Snapchat as one budget, moving spend to whichever platform brings you customers at the lowest cost.",
@@ -584,7 +588,9 @@ export const serviceDetails: Record<(typeof services)[number]["slug"], ServiceDe
     ],
   },
   "google-ads": {
-    seoTitle: "Google Ads Management",
+    seoTitle: "Google Ads Management Services",
+    seoDescription:
+      "Google Ads management across Search, Performance Max and YouTube, tuned every day to bring you more enquiries at a lower cost.",
     headline: "Be the answer when customers search for you.",
     intro:
       "We build and manage Google Ads campaigns across Search, Performance Max and YouTube, tuned every day to bring you enquiries at a lower cost.",
@@ -611,6 +617,8 @@ export const serviceDetails: Record<(typeof services)[number]["slug"], ServiceDe
   },
   "meta-ads": {
     seoTitle: "Meta Ads Management: Facebook and Instagram Ads",
+    seoDescription:
+      "Facebook and Instagram ads with AI-built audiences and fresh creative every week, with every lead sent straight to WhatsApp or your CRM.",
     headline: "Stop the scroll on Facebook and Instagram.",
     intro:
       "We run Meta Ads with AI-built audiences and fresh creative every week, and send each lead straight to WhatsApp or your CRM.",
@@ -637,6 +645,8 @@ export const serviceDetails: Record<(typeof services)[number]["slug"], ServiceDe
   },
   "social-media-management": {
     seoTitle: "Social Media Management Services",
+    seoDescription:
+      "We plan, design and publish your social media content, reply to your community and report on what grows your following and your sales.",
     headline: "Show up every day, without lifting a finger.",
     intro:
       "We plan, design and publish your social media content, reply to your community, and report on what grows your following and your sales.",
@@ -663,6 +673,8 @@ export const serviceDetails: Record<(typeof services)[number]["slug"], ServiceDe
   },
   "brand-building": {
     seoTitle: "Brand Building and Development",
+    seoDescription:
+      "Positioning, visual identity and tone of voice from Aura Hive, so every ad, post and page looks and sounds unmistakably like your brand.",
     headline: "A brand people recognise and remember.",
     intro:
       "We shape your positioning, visual identity and voice, so every ad, post and page looks and sounds unmistakably like you.",
@@ -689,6 +701,8 @@ export const serviceDetails: Record<(typeof services)[number]["slug"], ServiceDe
   },
   "digital-marketing": {
     seoTitle: "Digital Marketing Services",
+    seoDescription:
+      "Ads, social media, email and your website under one growth plan, run by one Aura Hive team working toward the same targets.",
     headline: "One plan for every online channel.",
     intro:
       "We bring your ads, social media, email and website together under one growth plan, run by one team working toward the same targets.",
@@ -714,7 +728,9 @@ export const serviceDetails: Record<(typeof services)[number]["slug"], ServiceDe
     ],
   },
   "ai-video-creation": {
-    seoTitle: "AI Video Creation",
+    seoTitle: "AI Video Creation for Ads and Reels",
+    seoDescription:
+      "AI-produced reels, video ads and product videos made in days, then finished by our editors so each one looks and sounds like your brand.",
     headline: "Scroll-stopping videos, made in days.",
     intro:
       "We use AI to produce reels, video ads and product videos fast, then our editors finish each one so it looks and sounds like your brand.",
@@ -740,7 +756,9 @@ export const serviceDetails: Record<(typeof services)[number]["slug"], ServiceDe
     ],
   },
   "crm-ai-automation": {
-    seoTitle: "CRM AI Automation",
+    seoTitle: "CRM AI Automation and Instant Lead Replies",
+    seoDescription:
+      "We connect your ads to your CRM, then use AI to score leads, reply on WhatsApp or email and book calls for your team, day and night.",
     headline: "Every lead answered in seconds.",
     intro:
       "We connect your ads and social pages to your CRM, then use AI to score each lead, reply on WhatsApp or email and book calls for your team, day and night.",
@@ -767,6 +785,8 @@ export const serviceDetails: Record<(typeof services)[number]["slug"], ServiceDe
   },
   "crm-management": {
     seoTitle: "CRM Management Services",
+    seoDescription:
+      "CRM setup and management: pipelines, fields, automations, reports and clean data, so your team always knows who to call next.",
     headline: "A CRM your sales team actually uses.",
     intro:
       "We set up and look after your CRM: pipelines, fields, automations, reports and clean data, so your team always knows who to call next.",
@@ -801,9 +821,9 @@ export const groupOf = (slug: string) => serviceGroups.find((g) => g.slugs.inclu
 /* ------------------------------------------------------------------ */
 
 export const contactPage = {
-  title: "Contact Us",
+  title: "Contact Us for a Marketing Plan and Proposal",
   description:
-    "Contact Aura Hive, an online digital marketing agency. Tell us about your brand and goals, and we'll reply with a short plan and a clear proposal for ads, social media, AI video and CRM.",
+    "Contact Aura Hive, an online digital marketing agency. Tell us about your brand and goals, and we'll reply with a short plan and a clear proposal.",
   hero: {
     headline: ["Let's", "grow", "your", "brand."],
     highlight: "grow",

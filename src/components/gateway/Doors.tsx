@@ -62,7 +62,7 @@ export function Doors() {
               className={`fade-rise ${i === 1 ? "md:col-start-3" : ""}`}
               style={{ animationDelay: `calc(var(--intro) + ${700 + i * 150}ms)` }}
             >
-              <Link href={d.base} className="group block h-full transition-opacity duration-500" aria-label={`Enter ${d.name}`}>
+              <Link href={d.base} className="group block h-full transition-opacity duration-500">
                 <TiltCard
                   className="h-full rounded-[28px] border border-wax/12 bg-comb/60 p-6 backdrop-blur-xl transition-colors duration-500 group-hover:border-honey/60 sm:p-8 md:rounded-[36px] lg:p-[clamp(1.5rem,3.5svh,2.25rem)]"
                   innerClassName="flex h-full min-h-[20rem] flex-col justify-between gap-8 lg:min-h-0 lg:gap-[2.5svh]"

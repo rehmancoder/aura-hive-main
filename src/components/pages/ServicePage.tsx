@@ -32,7 +32,7 @@ export async function serviceMetadata(division: DivisionId, { params }: ServiceP
   const found = find(division, slug);
   if (!found) return {};
   const { d, detail } = found;
-  return pageMetadata({ title: detail.seoTitle, description: `${detail.intro} ${d.seoSuffix}`, path: d.servicePath(slug) });
+  return pageMetadata({ title: detail.seoTitle, description: detail.seoDescription, path: d.servicePath(slug) });
 }
 
 // With Partial Prefetching, params must be read inside <Suspense> so Next.js can build the

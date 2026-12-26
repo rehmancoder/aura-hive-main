@@ -174,9 +174,9 @@ export const fmUpcomingPage = {
 /* ------------------------------------------------------------------ */
 
 export const fmHome = {
-  seoTitle: "Landscape Care and Residential Property Care | Aura Hive FM Services",
+  seoTitle: "Landscape Care and Property Care | Aura Hive FM Services",
   description:
-    "Aura Hive provides landscape care and maintenance and residential property care. We keep gardens, grounds and homes clean, safe and presentable, with clear schedules and reliable follow-up.",
+    "Landscape care and maintenance and residential property care from Aura Hive: clean, safe, well-kept homes and gardens, with clear schedules and reports.",
   hero: {
     eyebrow: "Property and Landscape Care",
     body: "Aura Hive provides landscape care and maintenance and residential property care. We keep gardens, grounds and homes clean, safe and presentable, with clear schedules and reliable follow-up.",
@@ -216,9 +216,9 @@ export const fmFaqs = [
 /* ------------------------------------------------------------------ */
 
 export const fmAbout = {
-  title: "About Us",
+  title: "About Our Landscape and Property Care Team",
   description:
-    "Meet Aura Hive FM Services. We provide landscape care and maintenance and residential property care for homeowners, landlords, communities and residential developments.",
+    "Meet Aura Hive FM Services: landscape care and residential property care for homeowners, landlords, communities and residential developments.",
   hero: {
     headline: ["Well-kept", "homes", "and", "green", "spaces."],
     highlight: "homes",
@@ -310,9 +310,9 @@ export const fmAbout = {
 /* ------------------------------------------------------------------ */
 
 export const fmServicesPage = {
-  title: "Landscape Care and Residential Property Care Services",
+  title: "Landscape and Property Care Services",
   description:
-    "Aura Hive FM Services: landscape care and maintenance, and residential property care for homeowners, landlords, villa and apartment communities and residential developments.",
+    "Aura Hive FM Services: landscape care and maintenance, and residential property care for homeowners, landlords, communities and developments.",
   hero: {
     headline: ["Two", "services.", "Well-kept", "homes", "and", "green", "spaces."],
     body: "Landscape care and maintenance, and residential property care. Book a one-off visit, a monthly plan or an annual contract.",
@@ -347,7 +347,9 @@ export const fmServicesPage = {
 
 export const fmDetails: Record<FmSlug, ServiceDetail> = {
   "landscape-care": {
-    seoTitle: "Landscape Care and Maintenance",
+    seoTitle: "Landscape Care and Garden Maintenance",
+    seoDescription:
+      "Regular landscape care for gardens, lawns, planting and outdoor areas: scheduled visits, trained crews and a photo report after each visit.",
     headline: "Landscape care that keeps your outdoor spaces healthy and welcoming.",
     intro:
       "We look after gardens, lawns, planting and outdoor areas on a regular schedule. Our crews follow a clear plan, so the result stays consistent from one visit to the next.",
@@ -364,7 +366,9 @@ export const fmDetails: Record<FmSlug, ServiceDetail> = {
     ],
   },
   "property-care": {
-    seoTitle: "Residential Property Care",
+    seoTitle: "Residential Property Care and Upkeep",
+    seoDescription:
+      "Residential property care for owners and landlords: routine checks, day-to-day upkeep and written reports that keep your home clean, safe and in order.",
     headline: "One dependable team for the everyday care of your home.",
     intro:
       "We look after residential properties so owners and landlords do not have to. From routine checks to day-to-day upkeep, we keep your property clean, safe and in good order.",
@@ -387,9 +391,9 @@ export const fmDetails: Record<FmSlug, ServiceDetail> = {
 /* ------------------------------------------------------------------ */
 
 export const fmContact = {
-  title: "Request a Quote",
+  title: "Request a Landscape or Property Care Quote",
   description:
-    "Request a quote from Aura Hive for landscape care and maintenance or residential property care. Tell us about your property and we will arrange a site visit.",
+    "Request a quote for landscape care and maintenance or residential property care. Tell us about your property and we'll arrange a site visit.",
   hero: {
     headline: ["Let's", "look", "after", "your", "property."],
     highlight: "property.",

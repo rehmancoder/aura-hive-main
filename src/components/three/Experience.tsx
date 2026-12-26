@@ -5,7 +5,7 @@
 /* eslint-disable react-hooks/immutability */
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { BAR, buildShapes, type ShapeName } from "./shapes";
@@ -39,18 +39,47 @@ function at(values: number[], m: number) {
   return values[i] + (values[i + 1] - values[i]) * t;
 }
 
-/** Scroll position → morph value, measured from sections marked data-stage="1", "2"… */
-function readMorph(last: number) {
-  const vh = window.innerHeight;
-  let m = 0;
-  document.querySelectorAll<HTMLElement>("[data-stage]").forEach((el) => {
-    // Pages you navigated away from stay in the DOM, hidden (Next.js keeps them in <Activity>).
-    // Their sections have no layout box and would read as scrolled past, so skip them.
-    if (!el.getClientRects().length) return;
-    const top = el.getBoundingClientRect().top;
-    m += clamp01((vh * 0.95 - top) / (vh * 0.7));
-  });
-  return Math.min(last, m);
+/**
+ * Scroll position → morph value, measured from sections marked data-stage="1", "2"…
+ *
+ * Reading every section's position each frame forces the browser to lay out the page 60 times a second.
+ * Instead the sections' page offsets are measured once, and again only when the page changes size
+ * (fonts, images, GSAP pin spacers, another page shown), and each frame works from window.scrollY.
+ */
+function useMorphReader() {
+  const tops = useRef<number[] | null>(null);
+  useEffect(() => {
+    const invalidate = () => {
+      tops.current = null;
+    };
+    const observer = new ResizeObserver(invalidate);
+    observer.observe(document.documentElement);
+    window.addEventListener("resize", invalidate);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", invalidate);
+    };
+  }, []);
+
+  return (last: number) => {
+    if (!tops.current) {
+      const y = window.scrollY;
+      tops.current = [...document.querySelectorAll<HTMLElement>("[data-stage]")]
+        // Pages you navigated away from stay in the DOM, hidden (Next.js keeps them in <Activity>).
+        // Their sections have no layout box and would read as scrolled past, so skip them.
+        .filter((el) => el.getClientRects().length > 0)
+        // A pinned section is fixed in place while pinned; its GSAP spacer stays where the section starts.
+        .map((el) => {
+          const box = el.parentElement?.classList.contains("pin-spacer") ? el.parentElement : el;
+          return box.getBoundingClientRect().top + y;
+        });
+    }
+    const vh = window.innerHeight;
+    const y = window.scrollY;
+    let m = 0;
+    for (const top of tops.current) m += clamp01((vh * 0.95 - (top - y)) / (vh * 0.7));
+    return Math.min(last, m);
+  };
 }
 
 /** 0 at the top of the page, 1 once the hero has scrolled most of the way off. */
@@ -63,7 +92,10 @@ function useEnvironment() {
   useEffect(() => {
     const { gl, scene } = get();
     const pmrem = new THREE.PMREMGenerator(gl);
-    const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    // The reflection map is the heaviest step of building the scene. Phones get a smaller one (a quarter of
+    // the work), which looks the same at that screen size.
+    const size = window.innerWidth < 768 ? 128 : 256;
+    const env = pmrem.fromScene(new RoomEnvironment(), 0.04, 0.1, 100, { size }).texture;
     scene.environment = env;
     return () => {
       scene.environment = null;
@@ -423,6 +455,7 @@ function Rig({ motion, scene, light }: { motion: number; scene: SceneConfig; lig
   const mobile = size.width / size.height < 1.05;
   const stages = mobile ? scene.mobile : scene.desktop;
   const last = scene.stages - 1;
+  const readMorph = useMorphReader();
   useEnvironment();
 
   useEffect(() => {
@@ -480,6 +513,27 @@ function Backdrop({ light }: { light: boolean }) {
   return null;
 }
 
+/**
+ * Compiles every shader in the scene before the first frame. compileAsync lets the GPU driver compile in the
+ * background (KHR_parallel_shader_compile) instead of stalling the page on the first render.
+ */
+function Warmup({ onReady }: { onReady: () => void }) {
+  const get = useThree((s) => s.get);
+  useEffect(() => {
+    let live = true;
+    const { gl, scene, camera } = get();
+    gl.compileAsync(scene, camera)
+      .catch(() => undefined)
+      .finally(() => {
+        if (live) onReady();
+      });
+    return () => {
+      live = false;
+    };
+  }, [get, onReady]);
+  return null;
+}
+
 const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
 function usePrefersReducedMotion() {
   return useSyncExternalStore(
@@ -506,14 +560,27 @@ export default function Experience({
   const reduced = usePrefersReducedMotion();
   const motion = reduced ? 0 : 1;
 
-  // Pages you navigate away from stay mounted but hidden (Next.js keeps them in <Activity>), and so
-  // does this canvas. React runs effect cleanups on hide and effects again on show: pause rendering
-  // while hidden so old pages don't keep drawing in the background.
-  const setFrameloop = useRef<((mode: "always" | "never") => void) | null>(null);
-  useEffect(() => {
-    setFrameloop.current?.("always");
-    return () => setFrameloop.current?.("never");
+  // Drawing starts once the shaders are compiled (Warmup), and pauses while the page is hidden: pages you
+  // navigate away from stay mounted but hidden (Next.js keeps them in <Activity>), and so does this canvas.
+  // React runs effect cleanups on hide and effects again on show.
+  const loop = useRef({ set: null as ((mode: "always" | "never") => void) | null, ready: false, shown: true });
+  const sync = useCallback(() => {
+    const l = loop.current;
+    l.set?.(l.ready && l.shown ? "always" : "never");
   }, []);
+  const onReady = useCallback(() => {
+    loop.current.ready = true;
+    sync();
+  }, [sync]);
+  useEffect(() => {
+    const l = loop.current;
+    l.shown = true;
+    sync();
+    return () => {
+      l.shown = false;
+      sync();
+    };
+  }, [sync]);
 
   return (
     <Canvas
@@ -522,8 +589,10 @@ export default function Experience({
       gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }}
       eventSource={typeof document !== "undefined" ? document.body : undefined}
       eventPrefix="client"
-      onCreated={({ setFrameloop: set }) => {
-        setFrameloop.current = set;
+      frameloop="never"
+      onCreated={({ setFrameloop }) => {
+        loop.current.set = setFrameloop;
+        sync();
       }}
       fallback={null}
       aria-hidden
@@ -531,6 +600,8 @@ export default function Experience({
       <Backdrop light={light} />
       <ambientLight intensity={0.15} />
       <Rig motion={motion} scene={config} light={light} />
+      {/* Last, so the scene (lights, environment, every material) is complete when it compiles. */}
+      <Warmup onReady={onReady} />
     </Canvas>
   );
 }

@@ -12,8 +12,11 @@ export function Breadcrumb({ division, trail }: { division: DivisionId; trail: C
       <ol className="flex flex-wrap items-center gap-2">
         {items.map((c, i) => {
           const last = i === items.length - 1;
+          // On phones a deep trail wraps onto a second line that starts with a separator. The current page is
+          // the heading right below, so phones leave it out of deep trails.
+          const hideOnPhone = last && items.length > 3;
           return (
-            <li key={c.label} className="flex items-center gap-2">
+            <li key={c.label} className={`${hideOnPhone ? "hidden sm:flex" : "flex"} items-center gap-2`}>
               {i > 0 ? <span aria-hidden className="h-3 w-[2px] rounded-full bg-honey/60" /> : null}
               {last || !c.href ? (
                 <span aria-current={last ? "page" : undefined} className={last ? "text-wax" : undefined}>

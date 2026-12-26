@@ -51,7 +51,7 @@ html[data-theme="light"] {
   --color-card: #ffffff;
   --color-wax: #16120c;
   --color-smoke: #6b6b6b;
-  --color-honey: #9c6b2c;
+  --color-honey: #946527; /* 4.7:1 on #f7f7f7, readable at small sizes */
   --color-amber: #dfb576;
   --shadow-deep: rgba(0, 0, 0, 0.1);
   --shadow-soft: rgba(0, 0, 0, 0.12);
@@ -391,13 +391,20 @@ body::after {
 @keyframes hex-spin {
   to { transform: rotate(360deg); }
 }
-/* A photo opens from the bottom like a curtain. */
-.photo-in {
-  animation: photo-in 1.4s var(--ease-honey) both;
+/* A full-width banner photo settles from a slight zoom as the intro curtain lifts. It uses the `scale`
+   property, so it never fights the scroll parallax (which sets `transform`), and the photo is fully painted
+   from the first frame, so it counts as the page's largest paint as soon as it loads. */
+.photo-in img {
+  animation: photo-settle 1.8s var(--ease-honey) calc(var(--intro) - 300ms) both;
 }
-@keyframes photo-in {
-  from { clip-path: inset(100% 0 0 0 round 36px); }
-  to { clip-path: inset(0 0 0 0 round 36px); }
+@keyframes photo-settle {
+  from { scale: 1.1; }
+  to { scale: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-in img {
+    animation: none;
+  }
 }
 /* Gold sweep across the primary headline word */
 .gold-text {
